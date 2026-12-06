@@ -1,6 +1,6 @@
 # Square D1 policy experiment
 
-The four-arm CUDA-to-MuJoCo smoke matrix passed on the existing RTX 4090 D server. It used eight training demonstrations, 1,094 valid action windows, one training seed and 120 optimizer updates per policy. The frozen [five-seed protocol](../../docs/square_policy_protocol.md) is prepared. The formal 800-demonstration runs and their final scene set remain pending confirmation of the run-time budget.
+The four-arm CUDA-to-MuJoCo smoke matrix passed on the existing RTX 4090 D server. It used eight training demonstrations, 1,094 valid action windows, one training seed and 120 optimizer updates per policy. The full [five-seed matrix](../../docs/square_policy_protocol.md) started on 2026-12-06 at 18:23 UTC. Formal results are pending.
 
 | Policy | Trainable parameters | Update time for 120 steps | Validation successes | Separate smoke successes | Mean replan time |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -15,4 +15,4 @@ The [live observation check](observation_parity.json) compares restored simulato
 
 Measured update and rollout times scale to roughly 16 hours for the five-seed protocol on this instance. The estimate includes about 4.9 hours of updates, 7.3 hours of validation rollouts and 3.5–4 hours of final rollouts. It excludes variable startup and I/O overhead. Policy success can shorten rollout time, while concurrent workloads or reinitialization may increase it. Peak PyTorch allocation during the small check was about 90 MiB, which describes those short runs.
 
-The [manifest](smoke/manifest.json), [selection seal](smoke/selection_seal.json) and [access record](smoke/evaluation/access.json) identify the source, data, settings and checkpoint hashes. Only the smoke reset sets were evaluated by these new policies.
+The [smoke manifest](smoke/manifest.json), [selection seal](smoke/selection_seal.json) and [access record](smoke/evaluation/access.json) identify the source, data, settings and checkpoint hashes. The formal driver uses the same pinned checkout with `configs/square_policy.yaml`. The training manifest contains 800 episodes and 113,139 windows. After reconnecting through a fresh SSH session, the driver had no controlling terminal, ignored SIGHUP and had saved the first epoch checkpoint. The same driver trains all 20 policies, seals checkpoint selection and then evaluates all policies on 100 shared resets. There is no imposed wall-clock limit. The formal run directory is `/root/autodl-tmp/square-policy-8c3b795/outputs/formal`.
