@@ -1,0 +1,22 @@
+purpose: smoke_only_square_d1
+split_seed: 224
+train_episodes: 8
+seeds: [101]
+history: 4
+chunk: 8
+execute: 2
+flow_steps: 8
+batch_size: 128
+epochs: 1
+updates_per_epoch: 120
+learning_rate: 0.0003
+weight_decay: 0.0001
+device: cuda
+cpu_threads: 4
+selection_scene_start: 1790000
+selection_episodes: 3
+selection_period: 1
+test_scene_start: 1790100
+test_episodes: 3
+rollout_horizon: 400
+models: [flat_mse, graph_mse, flat_flow, graph_flow]

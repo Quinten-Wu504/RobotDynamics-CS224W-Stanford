@@ -1,0 +1,22 @@
+purpose: square_d1_closed_loop
+split_seed: 224
+train_episodes: 800
+seeds: [101, 102, 103, 104, 105]
+history: 4
+chunk: 8
+execute: 2
+flow_steps: 8
+batch_size: 128
+epochs: 30
+updates_per_epoch: 1000
+learning_rate: 0.0003
+weight_decay: 0.0001
+device: cuda
+cpu_threads: 4
+selection_scene_start: 1870000
+selection_episodes: 30
+selection_period: 5
+test_scene_start: 1910000
+test_episodes: 100
+rollout_horizon: 400
+models: [flat_mse, graph_mse, flat_flow, graph_flow]
