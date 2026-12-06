@@ -1,0 +1,108 @@
+{
+  "identity": {
+    "seal_sha256": "77b31ed68a29ec3e64030ed312a1f1dc30d5d4d6d43d8d8478dea9ce2c72e70a",
+    "scenario_start": 1790100,
+    "scenario_count": 3,
+    "scope": "smoke_only_square_d1"
+  },
+  "all_initial_state_hashes_match": true,
+  "training_seeds": [
+    101
+  ],
+  "summary": {
+    "flat_mse": {
+      "per_seed_pct": [
+        0.0
+      ],
+      "mean_pct": 0.0,
+      "seed_sd_pp": null,
+      "failure_counts": {
+        "approach_proxy": 2,
+        "lift_proxy": 3,
+        "align_proxy": 3,
+        "success": 3
+      },
+      "physics_errors": 0,
+      "mean_replan_ms": 3.875273826221625
+    },
+    "graph_mse": {
+      "per_seed_pct": [
+        0.0
+      ],
+      "mean_pct": 0.0,
+      "seed_sd_pp": null,
+      "failure_counts": {
+        "approach_proxy": 2,
+        "lift_proxy": 3,
+        "align_proxy": 3,
+        "success": 3
+      },
+      "physics_errors": 0,
+      "mean_replan_ms": 5.5669863273700075
+    },
+    "flat_flow": {
+      "per_seed_pct": [
+        0.0
+      ],
+      "mean_pct": 0.0,
+      "seed_sd_pp": null,
+      "failure_counts": {
+        "approach_proxy": 3,
+        "lift_proxy": 3,
+        "align_proxy": 3,
+        "success": 3
+      },
+      "physics_errors": 0,
+      "mean_replan_ms": 5.994943814973037
+    },
+    "graph_flow": {
+      "per_seed_pct": [
+        0.0
+      ],
+      "mean_pct": 0.0,
+      "seed_sd_pp": null,
+      "failure_counts": {
+        "approach_proxy": 2,
+        "lift_proxy": 3,
+        "align_proxy": 3,
+        "success": 3
+      },
+      "physics_errors": 0,
+      "mean_replan_ms": 7.4461897897223635
+    }
+  },
+  "paired": [
+    {
+      "difference": "graph_mse minus flat_mse",
+      "mean_difference_pp": 0.0,
+      "seed_differences_pp": [
+        0.0
+      ],
+      "exploratory_ci95_pp": null
+    },
+    {
+      "difference": "graph_flow minus flat_flow",
+      "mean_difference_pp": 0.0,
+      "seed_differences_pp": [
+        0.0
+      ],
+      "exploratory_ci95_pp": null
+    },
+    {
+      "difference": "flat_flow minus flat_mse",
+      "mean_difference_pp": 0.0,
+      "seed_differences_pp": [
+        0.0
+      ],
+      "exploratory_ci95_pp": null
+    },
+    {
+      "difference": "graph_flow minus graph_mse",
+      "mean_difference_pp": 0.0,
+      "seed_differences_pp": [
+        0.0
+      ],
+      "exploratory_ci95_pp": null
+    }
+  ]
+}

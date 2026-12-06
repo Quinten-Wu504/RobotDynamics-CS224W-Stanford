@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "demo_ids": [
+    "demo_0",
+    "demo_499"
+  ],
+  "frames": 6,
+  "max_absolute_error_by_field": {
+    "eef_position": 0,
+    "eef_rotation": 0,
+    "nut_position": 0,
+    "nut_rotation": 3.3306690738754696e-16,
+    "gripper_qpos": 0,
+    "robot_joint_qpos": 0,
+    "peg1/position": 0,
+    "peg1/rotation": 0,
+    "peg1/geom_position": 0,
+    "peg1/geom_rotation": 0,
+    "peg1/half_size": 0,
+    "table/surface_position": 0,
+    "table/normal": 0,
+    "table/geom_position": 0,
+    "table/geom_rotation": 0,
+    "table/half_size": 0
+  },
+  "versions": {
+    "torch": "2.5.1+cu121"
+  },
+  "scope": "live-vs-cache observation parity; not rollout accuracy"
+}

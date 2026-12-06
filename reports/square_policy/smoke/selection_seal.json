@@ -1,0 +1,77 @@
+{
+  "selected": [
+    {
+      "model": "flat_mse",
+      "seed": 101,
+      "best_epoch": 1,
+      "checkpoint_sha256": "7bf1c0ec80d623d38b6bfea3a1386f9db3abacc34a4d0d378b696d717ba74dd9"
+    },
+    {
+      "model": "graph_mse",
+      "seed": 101,
+      "best_epoch": 1,
+      "checkpoint_sha256": "8340547ea9c29db43fe7e0e4d80c99f47f507cb8057902d0ccdcd0daf30dcfc4"
+    },
+    {
+      "model": "flat_flow",
+      "seed": 101,
+      "best_epoch": 1,
+      "checkpoint_sha256": "0703372f908d86e3d2cab8662e3159cdf93fa502075257b1f8e117f8bcb0ef68"
+    },
+    {
+      "model": "graph_flow",
+      "seed": 101,
+      "best_epoch": 1,
+      "checkpoint_sha256": "4ec0352b013895df042b0f25108a15e1e910077413b899488b7883253722cba5"
+    }
+  ],
+  "signature": {
+    "config": {
+      "purpose": "smoke_only_square_d1",
+      "split_seed": 224,
+      "train_episodes": 8,
+      "seeds": [
+        101
+      ],
+      "history": 4,
+      "chunk": 8,
+      "execute": 2,
+      "flow_steps": 8,
+      "batch_size": 128,
+      "epochs": 1,
+      "updates_per_epoch": 120,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.0001,
+      "device": "cuda",
+      "cpu_threads": 4,
+      "selection_scene_start": 1790000,
+      "selection_episodes": 3,
+      "selection_period": 1,
+      "test_scene_start": 1790100,
+      "test_episodes": 3,
+      "rollout_horizon": 400,
+      "models": [
+        "flat_mse",
+        "graph_mse",
+        "flat_flow",
+        "graph_flow"
+      ]
+    },
+    "cache_sha256": "2520820d983fd21afbf4404649752977c45fd4d4ff207c3339e363a84e642fd7",
+    "source": {
+      "source_commit": "8c3b795fed432ea147b7ea34be53f908507d9a8b",
+      "working_tree_dirty": false
+    },
+    "dependencies": {
+      "square_policy.py": "644db9c9ca0bad1c46247f0c79a8d44e7fab2666f59ba9a968ec5039cbaf7d97",
+      "train_square_policy.py": "c089762fd21a6a9fce826eaae9cedbeb528b78a96e0fe84e50d21f21c55fde50",
+      "rollout_square_policy.py": "be2d4bd9b20c40134b0a97c52d8e76fd22f23747e61e943efcf9133b1c11f7ee",
+      "graph_models.py": "0598b19969836ad7aa7e16c8de9e7b4f7d0a43f65a8450ff6ef6073c2bb58e17",
+      "learning_data.py": "1e41165eab242de5384ec3e57e65db5ce8c391f8f016cd2573da9936e1a52018",
+      "equivariant_models.py": "4841cda5dcfb7efd70a10fb1688241a908078f08a95902cc49c923885793ad0d",
+      "normalization.py": "e3ac94357a30951edc82d21d6546f51f91bf5b761565096789a55a93ca2a8110",
+      "windows.py": "c1306f6b12477ddfe042e8b806cb7bba99250ade79c139ec09acd685804ecd09"
+    }
+  },
+  "sealed_at_utc": "2026-12-06T18:01:47.243694+00:00"
+}

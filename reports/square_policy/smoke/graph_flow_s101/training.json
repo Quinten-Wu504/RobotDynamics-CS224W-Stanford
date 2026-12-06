@@ -1,0 +1,19 @@
+{
+  "model": "graph_flow",
+  "seed": 101,
+  "best_epoch": 1,
+  "selection_successes": 0,
+  "logs": [
+    {
+      "epoch": 1,
+      "mean_training_objective": 1.1066156337658564,
+      "update_seconds": 3.982218872755766,
+      "selection_successes": 0,
+      "selection_seconds": 22.562397748231888
+    }
+  ],
+  "parameter_count": 170360,
+  "checkpoint_sha256": "4ec0352b013895df042b0f25108a15e1e910077413b899488b7883253722cba5",
+  "optimizer_steps": 120,
+  "peak_cuda_allocated_bytes": 94384640
+}

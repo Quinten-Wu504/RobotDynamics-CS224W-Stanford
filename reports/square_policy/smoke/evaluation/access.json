@@ -1,0 +1,9 @@
+{
+  "identity": {
+    "seal_sha256": "77b31ed68a29ec3e64030ed312a1f1dc30d5d4d6d43d8d8478dea9ce2c72e70a",
+    "scenario_start": 1790100,
+    "scenario_count": 3,
+    "scope": "smoke_only_square_d1"
+  },
+  "opened_at_utc": "2026-12-06T18:01:51.830995+00:00"
+}

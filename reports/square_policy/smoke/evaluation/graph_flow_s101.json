@@ -1,0 +1,53 @@
+{
+  "identity": {
+    "seal_sha256": "77b31ed68a29ec3e64030ed312a1f1dc30d5d4d6d43d8d8478dea9ce2c72e70a",
+    "scenario_start": 1790100,
+    "scenario_count": 3,
+    "scope": "smoke_only_square_d1"
+  },
+  "selected": {
+    "model": "graph_flow",
+    "seed": 101,
+    "best_epoch": 1,
+    "checkpoint_sha256": "4ec0352b013895df042b0f25108a15e1e910077413b899488b7883253722cba5"
+  },
+  "rollouts": [
+    {
+      "scene": 1790100,
+      "initial_sha256": "c17e596b7d875b44fa902d50293314b4e2047507f3afbb030b87fe8e7177ee48",
+      "steps": 400,
+      "success": false,
+      "approach_proxy": false,
+      "lift_proxy": false,
+      "align_proxy": false,
+      "min_peg_nut_xy_m": 0.16082401739285831,
+      "mean_replan_ms": 7.4280803464353085,
+      "physics_error": null
+    },
+    {
+      "scene": 1790101,
+      "initial_sha256": "f271ed102cbd5f779aff60c9d03706cdab1db9c7fce9f089a1b3f0085ac6af09",
+      "steps": 400,
+      "success": false,
+      "approach_proxy": false,
+      "lift_proxy": false,
+      "align_proxy": false,
+      "min_peg_nut_xy_m": 0.20687402783076023,
+      "mean_replan_ms": 7.444327864795923,
+      "physics_error": null
+    },
+    {
+      "scene": 1790102,
+      "initial_sha256": "9f0bccb10c098870fdb021485d148bd57703b8c537d611d5c7395e679f5ed417",
+      "steps": 400,
+      "success": false,
+      "approach_proxy": true,
+      "lift_proxy": false,
+      "align_proxy": false,
+      "min_peg_nut_xy_m": 0.22622682720087364,
+      "mean_replan_ms": 7.466161157935858,
+      "physics_error": null
+    }
+  ],
+  "wall_seconds": 18.53363360837102
+}

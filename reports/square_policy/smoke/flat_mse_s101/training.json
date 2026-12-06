@@ -1,0 +1,19 @@
+{
+  "model": "flat_mse",
+  "seed": 101,
+  "best_epoch": 1,
+  "selection_successes": 0,
+  "logs": [
+    {
+      "epoch": 1,
+      "mean_training_objective": 0.15697065349668265,
+      "update_seconds": 2.816603258252144,
+      "selection_successes": 0,
+      "selection_seconds": 20.93928487598896
+    }
+  ],
+  "parameter_count": 166456,
+  "checkpoint_sha256": "7bf1c0ec80d623d38b6bfea3a1386f9db3abacc34a4d0d378b696d717ba74dd9",
+  "optimizer_steps": 120,
+  "peak_cuda_allocated_bytes": 72948736
+}

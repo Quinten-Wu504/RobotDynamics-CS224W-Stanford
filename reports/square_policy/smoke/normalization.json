@@ -1,0 +1,59 @@
+{
+  "train_episode_ids": [
+    "demo_528",
+    "demo_852",
+    "demo_273",
+    "demo_365",
+    "demo_232",
+    "demo_992",
+    "demo_932",
+    "demo_663"
+  ],
+  "position_center": [
+    0.03736218112031252,
+    -0.015980382200186678,
+    0.8719025902371219
+  ],
+  "position_scale": 0.09942407139482613,
+  "position_weighting": "four node positions per recorded training state, shared isotropic scale",
+  "scalar_fields": {
+    "gripper_qpos": {
+      "mean": [
+        0.026446578831887384,
+        -0.02650601891455644
+      ],
+      "scale": [
+        0.0113917064837714,
+        0.01164529005324767
+      ],
+      "constant_dimensions": []
+    },
+    "robot_joint_qpos": {
+      "mean": [
+        -0.02268595284300996,
+        0.7487259561309114,
+        -0.018763295090719796,
+        -1.8914161485969339,
+        0.0627855308155424,
+        2.6630451743431114,
+        0.8784695981393587
+      ],
+      "scale": [
+        0.18005354622757763,
+        0.3096697505481102,
+        0.13193945563314977,
+        0.5580661731410804,
+        0.19841176807340366,
+        0.3466069894834822,
+        0.928060576314471
+      ],
+      "constant_dimensions": []
+    }
+  },
+  "motion_threshold_m_per_s": [
+    0.07479892002638716,
+    1e-06
+  ],
+  "motion_rule": "past one-step speed <= training 25th percentile (floor 1e-6 m/s) is low_motion",
+  "dt_seconds": 0.05
+}

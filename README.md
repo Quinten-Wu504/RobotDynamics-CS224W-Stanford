@@ -88,7 +88,7 @@ The [reproduction guide](docs/reproduction.md) is the current starting point for
 
 ## Remaining scope
 
-The planned experiments and reproduction materials are delivered; Stage 10 is in final review (`CHECKING`). No training or evaluation job remains running. Hosted Colab execution, public distribution of the formal checkpoints, and closed-loop control have not been demonstrated. All formal test sets have been used, so any new test-inspired experiment is exploratory. No blog has been published.
+The original forecasting experiments and reproduction materials are delivered. A subsequent [Square D1 policy study](docs/square_policy_protocol.md) compares four matched observation-to-action policies in closed-loop simulation. Its [experiment record](reports/square_policy/README.md) gives the verification scope and the status of the five-seed matrix. It uses new simulator resets and reports task completion separately from the earlier prediction errors.
 
 ## Data and references
 
