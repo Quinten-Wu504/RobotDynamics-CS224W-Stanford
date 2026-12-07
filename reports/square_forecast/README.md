@@ -4,7 +4,9 @@ The comparison uses 80, 200, and 800 nested D0 training demonstrations, four sup
 
 ## Status
 
-The matrix and pipeline are ready for the AutoDL workflow check. Formal results are pending.
+The full matrix started on AutoDL at **2026-12-07 18:57 UTC** from clean commit `b1daabf289ec6a537f94bb05423d5c6081edd898`. The first active run was `temporal_gnn_supervised_n80_s101`. A separate SSH connection verified that the driver (PID 3860) had its own session, no terminal, and standard input connected to `/dev/null`. The formal results are pending.
+
+The workflow check completed all four model variants and 12 prediction sets using D0 validation episodes. It passed checkpoint reload, forecast selection, evaluation, and generation of the three analysis figures. The validation geometry filter identified 2,308 windows across 100 episodes. These checks establish that the pipeline runs end to end. The formal D0 test and D1 evaluation are separate. Both numeric cache hashes matched the split manifest, and the repository test suite passed 69 tests before launch.
 
 ## Running the matrix
 
@@ -17,5 +19,7 @@ nohup setsid bash scripts/run_square_forecast.sh "$D0_CACHE" "$D1_CACHE" "$RUN_O
 ```
 
 The pipeline writes per-epoch checkpoints and runs all 60 configurations, independent validation reloads, forecast selection, test evaluation, analysis, and plots. It reuses verified completed work when restarted from the same checkout and output directory. The output lock prevents duplicate jobs. `progress.json` records the active run and completed count. A successful pipeline writes `0` to `pipeline.exit` after the analysis and plots finish.
+
+The current output directory is `/root/autodl-fs/RobotDynamics-CS224W-Stanford-forecast/b1daabf/formal`. The driver uses the separate pinned checkout on AutoDL. Checkpoints and logs are on persistent storage so the same queue can resume there if the instance is interrupted.
 
 The forecast selection measures five-step horizontal nut displacement errors on lifted, not-yet-aligned D0 validation windows. The geometric filter requires five consecutive frames more than 4 cm above the initial nut height. Alignment is reached after three consecutive frames above 3 cm and within 3 cm horizontally of the peg after lift. It uses recorded positions and serves as a proxy for the simulator's contact-based monitoring. `predictor_selection.json` records window counts, the ranking, and the five checkpoint hashes for the selected model.
