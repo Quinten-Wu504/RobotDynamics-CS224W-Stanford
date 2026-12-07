@@ -49,11 +49,13 @@ The follow-up [Square D1 closed-loop study](square_policy_protocol.md) is comple
 | Stage | Scope | Status |
 | --- | --- | --- |
 | Square forecasts | Three data sizes, four models, and five seeds | RUNNING |
-| Square pure BC | Compare the policy encoders under the shared BC protocol | PLANNED |
+| Square pure BC | Compare the policy encoders under the shared BC protocol | PREPARING |
 | Square candidate reranking | Paired evaluation of one fixed BC policy and the selected forecast model | PLANNED |
 
 [Experiment plan](square_prediction_control_plan.md) · [Forecast run record](../reports/square_forecast/README.md)
 
 The four-model validation check passed. The 60-run forecast matrix started on AutoDL on December 7, 2026. The detached driver remained active after its launch connection closed. This run covers the offline forecasts and model selection. The first formal results will be reported after the queue completes.
+
+The pure-BC preparation is running alongside the forecast matrix. A small graph-data conversion, a BC train-and-reload check, and two simulator rollouts passed. A subsequent 100-update capacity check at batch size 100 peaked at 1,910 MiB of total GPU use while the forecast queue remained active. The full Square D1 graph-data conversion has started. These checks use a small training subset and precede the formal BC comparison.
 
 `CHECKING` marks a stage's final review; `DONE` marks a closed stage.
