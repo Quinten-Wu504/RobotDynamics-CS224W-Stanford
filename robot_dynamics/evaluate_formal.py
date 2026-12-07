@@ -163,6 +163,21 @@ def main():
         "protocol_sha256": plan["protocol_sha256"],
         "validation_only_check": args.validation_only_check,
     }
+    if "predictor_selection" in protocol:
+        selection_path = args.runs / "predictor_selection.json"
+        selection = json.loads(selection_path.read_text())
+        if (
+            selection["identity"]
+            != {
+                "checkpoint_seal_sha256": identity["selection_seal_sha256"],
+                "protocol_sha256": plan["protocol_sha256"],
+            }
+            or selection["test_metrics_consulted"]
+        ):
+            raise ValueError(
+                "Forecast selection must match the sealed validation results"
+            )
+        identity["predictor_selection_sha256"] = file_sha256(selection_path)
     if access_path.exists():
         if json.loads(access_path.read_text())["identity"] != identity:
             raise ValueError("Evaluation identity changed")

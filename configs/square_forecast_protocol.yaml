@@ -1,0 +1,41 @@
+version: 1
+purpose: square_forecast
+seeds: [101, 102, 103, 104, 105]
+fractions: ['0.1', '0.25', '1.0']
+core_models: [temporal_gnn, temporal_no_messages]
+core_methods: [supervised]
+non_graph_models: [history_mlp, gru]
+state_control_fractions: []
+training:
+  mode: formal
+  device: cuda
+  history: 4
+  horizons: [1, 5, 10]
+  pretrain_epochs: 10
+  finetune_epochs: 30
+  batch_size: 256
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  cpu_threads: 4
+  ema_momentum: 0.99
+evaluation:
+  splits: [d0_test, d1_final_test]
+  baselines: [hold, constant_velocity]
+  motion_threshold_source: reports/stage3/normalization.json
+  motion_threshold_subset: '1.0'
+  near_object_distance_m: 0.05
+selection:
+  dataset: d0_validation
+  eligible_epochs: [11, 40]
+  metric: equal_episode_entity_horizon_mean_cm
+  tie_break: earliest_epoch
+  test_access: after_all_checkpoints_and_forecast_selection_are_sealed
+predictor_selection:
+  train_fraction: '1.0'
+  horizon_steps: 5
+  lift_height_m: 0.04
+  lift_frames: 5
+  alignment_height_m: 0.03
+  alignment_distance_m: 0.03
+  alignment_frames: 3

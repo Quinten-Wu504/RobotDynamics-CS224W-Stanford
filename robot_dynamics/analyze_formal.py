@@ -139,6 +139,7 @@ def main():
     pairs = [
         (("temporal_gnn", "supervised"), ("history_mlp", "supervised")),
         (("temporal_gnn", "supervised"), ("gru", "supervised")),
+        (("temporal_gnn", "supervised"), ("temporal_no_messages", "supervised")),
         (("canonical_temporal_gnn", "supervised"), ("temporal_gnn", "supervised")),
         (("temporal_gnn", "jepa"), ("temporal_gnn", "supervised")),
         (("canonical_temporal_gnn", "jepa"), ("canonical_temporal_gnn", "supervised")),
@@ -169,7 +170,14 @@ def main():
                         **paired_interval(delta),
                     }
                 )
-            seeds = sorted(s for s, _ in macros[(split, count, "temporal_gnn", "jepa")])
+            jepa_keys = [
+                (split, count, model, method)
+                for model in ("temporal_gnn", "canonical_temporal_gnn")
+                for method in ("jepa", "supervised")
+            ]
+            if not all(key in macros for key in jepa_keys):
+                continue
+            seeds = sorted(s for s, _ in macros[jepa_keys[0]])
             delta = np.stack(
                 [
                     (
@@ -227,7 +235,7 @@ def main():
         "costs": costs,
         "diagnostics": diagnostics,
         "flags": flags,
-        "uncertainty": "Seed SD uses all three formal seeds. Paired bootstrap jointly resamples seed labels and shared episode IDs; intervals with three seeds are approximate. Sparse proximity groups are descriptive, not contact labels.",
+        "uncertainty": "Seed SD uses all seeds in the matrix. Paired bootstrap jointly resamples seed labels and shared episode IDs. Intervals with few training seeds are approximate. Sparse proximity groups are descriptive, not contact labels.",
         **source_version(),
     }
     output = args.runs / "analysis"

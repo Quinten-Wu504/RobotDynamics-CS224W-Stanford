@@ -17,6 +17,7 @@ from torch import nn
 import yaml
 
 from robot_dynamics.data_audit import file_sha256, source_version
+from robot_dynamics.formal import write_json
 from robot_dynamics.jepa import (
     JointEmbedding,
     graph_backbone,
@@ -119,7 +120,13 @@ def main():
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument(
         "--model",
-        choices=["temporal_gnn", "canonical_temporal_gnn", "history_mlp", "gru"],
+        choices=[
+            "temporal_gnn",
+            "temporal_no_messages",
+            "canonical_temporal_gnn",
+            "history_mlp",
+            "gru",
+        ],
         required=True,
     )
     parser.add_argument(
@@ -129,8 +136,11 @@ def main():
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--stop-after-epoch", type=int)
     args = parser.parse_args()
-    if args.model in ("history_mlp", "gru") and args.method != "supervised":
-        raise ValueError("Non-graph controls use direct supervision")
+    if (
+        args.model in ("history_mlp", "gru", "temporal_no_messages")
+        and args.method != "supervised"
+    ):
+        raise ValueError("Baseline controls use direct supervision")
     if args.resume and args.resume.resolve().parent != args.output.resolve():
         raise ValueError("Resume in the original directory")
     if not args.resume:
@@ -428,9 +438,7 @@ def main():
         },
         **source_version(),
     }
-    (args.output / "metrics.json").write_text(
-        json.dumps(result, indent=2, allow_nan=False) + "\n"
-    )
+    write_json(args.output / "metrics.json", result)
 
 
 if __name__ == "__main__":

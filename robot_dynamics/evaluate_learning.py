@@ -7,6 +7,7 @@ import h5py
 import torch
 
 from robot_dynamics.data_audit import file_sha256, source_version
+from robot_dynamics.formal import write_json
 from robot_dynamics.learning_data import make_arrays, error_rows
 from robot_dynamics.learning_models import DynamicsPredictor
 from robot_dynamics.train_learning import setup, tensors, predict, aggregate
@@ -64,8 +65,7 @@ def main():
         ),
         **source_version(),
     }
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, indent=2) + "\n")
+    write_json(args.output, result)
 
 
 if __name__ == "__main__":

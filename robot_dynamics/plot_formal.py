@@ -21,7 +21,7 @@ def main():
     variants = sorted({(r["model"], r["method"]) for r in data["summary"]})
     colors = {v: plt.get_cmap("tab10")(i) for i, v in enumerate(variants)}
     labels = {
-        v: f"{v[0].replace('canonical_temporal_gnn', 'Canonical TGN').replace('temporal_gnn', 'TGN').replace('history_mlp', 'History MLP').replace('gru', 'GRU')} / {v[1]}"
+        v: f"{v[0].replace('canonical_temporal_gnn', 'Canonical TGN').replace('temporal_gnn', 'TGN').replace('temporal_no_messages', 'TGN (messages off)').replace('history_mlp', 'History MLP').replace('gru', 'GRU')} / {v[1]}"
         for v in variants
     }
 

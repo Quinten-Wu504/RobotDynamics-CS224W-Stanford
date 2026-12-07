@@ -44,4 +44,14 @@ Stage 10 provides the [final report](../reports/stage10/README.md), [reproductio
 
 The follow-up [Square D1 closed-loop study](square_policy_protocol.md) is complete. It trained 20 configurations and evaluated 2,000 rollouts on 100 shared scenes. Flat GRU + MSE achieved 27.0% mean success, followed by GNN + MSE at 15.4%, flat GRU + Flow at 12.8%, and GNN + Flow at 7.4%. The [closed-loop report](../reports/square_policy/README.md) includes the full archive, paired estimates and offline numerical verification. The driver exited normally after 15 h 41 min. The tested D1 scene set has now been used for formal evaluation.
 
+## Square action-selection follow-up
+
+| Stage | Scope | Status |
+| --- | --- | --- |
+| Square forecasts | Three data sizes, four models, and five seeds | PREPARING |
+| Square pure BC | Compare the policy encoders under the shared BC protocol | PLANNED |
+| Square candidate reranking | Paired evaluation of one fixed BC policy and the selected forecast model | PLANNED |
+
+[Experiment plan](square_prediction_control_plan.md) · [Forecast run record](../reports/square_forecast/README.md)
+
 `CHECKING` marks a stage's final review; `DONE` marks a closed stage.

@@ -44,6 +44,21 @@ def test_duplicate_configuration_is_rejected(tmp_path):
         matrix(path)
 
 
+def test_square_forecast_matrix_has_every_supervised_run():
+    runs = matrix("configs/square_forecast_protocol.yaml")["runs"]
+    expected = {
+        (model, size, seed)
+        for model in ("history_mlp", "gru", "temporal_gnn", "temporal_no_messages")
+        for size in (80, 200, 800)
+        for seed in range(101, 106)
+    }
+    assert len(runs) == len(expected)
+    assert {
+        (r["model"], r["config"]["train_episodes"], r["config"]["seed"]) for r in runs
+    } == expected
+    assert {r["method"] for r in runs} == {"supervised"}
+
+
 def test_incomplete_or_changed_checkpoint_cannot_be_sealed(tmp_path):
     run = matrix("configs/formal_protocol.yaml")["runs"][0]
     (tmp_path / "best.pt").write_bytes(b"checkpoint identity fixture")
