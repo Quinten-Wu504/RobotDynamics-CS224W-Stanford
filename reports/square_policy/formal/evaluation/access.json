@@ -1,0 +1,9 @@
+{
+  "identity": {
+    "seal_sha256": "1d0f982046e15e5cb80ed9abab3b31db9a55f9c0552963180434292327f88a5d",
+    "scenario_start": 1910000,
+    "scenario_count": 100,
+    "scope": "square_d1_closed_loop"
+  },
+  "opened_at_utc": "2026-12-07T06:18:14.899111+00:00"
+}

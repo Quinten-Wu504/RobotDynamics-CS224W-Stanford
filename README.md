@@ -11,6 +11,7 @@ Models take state histories and planned actions as input and predict position ch
 ## Reproduce and read the results
 
 - [Final report](reports/stage10/README.md): conclusions, negative results, costs and limitations across Square, Stack and GRAIL.
+- [Square D1 closed-loop results](reports/square_policy/README.md): five-seed policy comparison, 2,000 simulator rollouts and an offline archive check.
 - [Colab notebook](https://colab.research.google.com/github/Quinten-Wu504/RobotDynamics-CS224W-Stanford/blob/main/notebooks/robot_dynamics_demo.ipynb): a real eight-training/two-validation Square example with graph construction, training, checkpoint reload and prediction plots.
 - [Reproduction guide](docs/reproduction.md): pinned data, environment, command-line example, checkpoint locations and full-matrix requirements.
 
@@ -86,9 +87,9 @@ The [data audit](reports/stage2/README.md), [baseline study](reports/stage3/READ
 
 The [reproduction guide](docs/reproduction.md) is the current starting point for installation, data processing, training, recovery, checkpoint evaluation and plotting. The [Linux environment record](docs/environment.md) covers the original CUDA/simulator setup; the numeric demo needs only the CPU dependencies. Data and checkpoints are excluded from git.
 
-## Remaining scope
+## Square D1 closed-loop policy results
 
-The original forecasting experiments and reproduction materials are delivered. A subsequent [Square D1 policy study](docs/square_policy_protocol.md) compares four matched observation-to-action policies in closed-loop simulation. Its [experiment record](reports/square_policy/README.md) gives the verification scope and the status of the five-seed matrix. It uses new simulator resets and reports task completion separately from the earlier prediction errors.
+The follow-up uses 800 D1 demonstrations to train policies that select and execute their own actions. At test time the four methods share 100 new simulator resets per seed. The five-seed mean assembly success rates are **27.0%** for flat GRU + MSE, **15.4%** for Temporal GNN + MSE, **12.8%** for flat GRU + Flow, and **7.4%** for Temporal GNN + Flow. The simpler flat GRU with an MSE action head led in this fixed setting. The [report](reports/square_policy/README.md) separates task completion from the earlier action-conditioned position errors, with all seed counts, intervals, rollout records and caveats.
 
 ## Data and references
 

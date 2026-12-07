@@ -1,0 +1,136 @@
+{
+  "passed": true,
+  "experiment_source_commit": "8c3b795fed432ea147b7ea34be53f908507d9a8b",
+  "configuration_count": 20,
+  "unique_test_scenes": 100,
+  "paired_rollouts": 2000,
+  "initial_state_hashes_match": true,
+  "summary_matches_archive": true,
+  "bootstrap_reproduced": true,
+  "checkpoint_scope": "Source, selection and recorded hashes verified offline. Weight files are retained on AutoDL.",
+  "cost_seconds": {
+    "updates": 18298.48627440259,
+    "selection": 24571.23423501849,
+    "evaluation": 13573.986052326858
+  },
+  "results": {
+    "flat_mse": {
+      "successes_per_seed": [
+        34,
+        40,
+        19,
+        14,
+        28
+      ],
+      "total_successes": 135,
+      "mean_success_pct": 27.0,
+      "seed_sd_pp": 10.630145812734648,
+      "physics_errors": 0,
+      "reach_counts": {
+        "approach_proxy": 426,
+        "lift_proxy": 260,
+        "align_proxy": 208,
+        "success": 135
+      },
+      "mean_replan_ms": 5.201999141622629
+    },
+    "graph_mse": {
+      "successes_per_seed": [
+        19,
+        19,
+        4,
+        16,
+        19
+      ],
+      "total_successes": 77,
+      "mean_success_pct": 15.4,
+      "seed_sd_pp": 6.50384501660364,
+      "physics_errors": 0,
+      "reach_counts": {
+        "approach_proxy": 433,
+        "lift_proxy": 192,
+        "align_proxy": 133,
+        "success": 77
+      },
+      "mean_replan_ms": 7.286569394616972
+    },
+    "flat_flow": {
+      "successes_per_seed": [
+        16,
+        11,
+        13,
+        12,
+        12
+      ],
+      "total_successes": 64,
+      "mean_success_pct": 12.8,
+      "seed_sd_pp": 1.9235384061671343,
+      "physics_errors": 0,
+      "reach_counts": {
+        "approach_proxy": 419,
+        "lift_proxy": 175,
+        "align_proxy": 121,
+        "success": 64
+      },
+      "mean_replan_ms": 7.904407673011996
+    },
+    "graph_flow": {
+      "successes_per_seed": [
+        4,
+        4,
+        9,
+        11,
+        9
+      ],
+      "total_successes": 37,
+      "mean_success_pct": 7.4,
+      "seed_sd_pp": 3.2093613071762426,
+      "physics_errors": 0,
+      "reach_counts": {
+        "approach_proxy": 452,
+        "lift_proxy": 192,
+        "align_proxy": 111,
+        "success": 37
+      },
+      "mean_replan_ms": 10.099075495073944
+    }
+  },
+  "contrasts": [
+    {
+      "first": "graph_mse",
+      "second": "flat_mse",
+      "difference_pp": -11.6,
+      "ci95_pp": [
+        -21.4,
+        -2.0
+      ]
+    },
+    {
+      "first": "graph_flow",
+      "second": "flat_flow",
+      "difference_pp": -5.4,
+      "ci95_pp": [
+        -11.8,
+        1.2
+      ]
+    },
+    {
+      "first": "flat_flow",
+      "second": "flat_mse",
+      "difference_pp": -14.2,
+      "ci95_pp": [
+        -25.404999999999998,
+        -3.5950000000000273
+      ]
+    },
+    {
+      "first": "graph_flow",
+      "second": "graph_mse",
+      "difference_pp": -8.0,
+      "ci95_pp": [
+        -16.8,
+        0.8
+      ]
+    }
+  ]
+}
