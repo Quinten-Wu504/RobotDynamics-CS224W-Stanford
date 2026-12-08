@@ -1,0 +1,17 @@
+{
+  "identity": {
+    "selection_seal_sha256": "8e5a52da02954e386d136f1a35182a156f413852ff78ff335adafe5576660521",
+    "protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f",
+    "validation_only_check": false,
+    "predictor_selection_sha256": "6a626bf89a6c23ab705fbfe6531c06ec5394546eb48eee31c6487deb2d8db504"
+  },
+  "trained_models": 60,
+  "evaluated_predictors": 62,
+  "prediction_sets": 124,
+  "splits": [
+    "d0_test",
+    "d1_final_test"
+  ],
+  "source_commit": "b1daabf289ec6a537f94bb05423d5c6081edd898",
+  "working_tree_dirty": false
+}

@@ -2,3 +2,4 @@
 /reports/stage10/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /notebooks/*.ipynb -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /reports/square_policy/**/*.json -text
+/reports/square_forecast/results/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

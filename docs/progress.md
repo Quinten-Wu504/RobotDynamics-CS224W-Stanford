@@ -48,18 +48,20 @@ The follow-up [Square D1 closed-loop study](square_policy_protocol.md) is comple
 
 | Stage | Scope | Status |
 | --- | --- | --- |
-| Square forecasts | Three data sizes, four models, and five seeds | RUNNING |
+| Square forecasts | Three data sizes, four models, and five seeds | DONE |
 | Square pure BC | Compare the policy encoders under the shared BC protocol | RUNNING |
 | Square candidate reranking | Paired evaluation of one fixed BC policy and the selected forecast model | PLANNED |
 
 [Experiment plan](square_prediction_control_plan.md) · [Forecast run record](../reports/square_forecast/README.md)
 
-The four-model validation check passed. The 60-run forecast matrix started on AutoDL on December 7, 2026. At 03:28 UTC on December 8, 52 runs had finished, including all 40 runs at 80 and 200 demonstrations and 12 of 20 at 800. The detached queue was still training. Held-out evaluation follows checkpoint and forecast-model selection.
+The Square forecast matrix finished at 06:50 UTC on December 8, 2026. All 60 training runs and 124 evaluation sets passed closeout checks. Temporal GNN had the lowest mean forecast error at every training size on D0 and D1. The D0 validation rule chose the 800-demonstration Temporal GNN for candidate reranking. [Forecast results and verification](../reports/square_forecast/README.md)
 
 The pure-BC graph conversion finished for all 1,000 Square D1 demonstrations and 152,400 frames. Replay checks passed, all graph values were finite, and actions, rewards, and termination flags matched the raw data exactly. The rebuilt HDF5 has a different byte-level hash from the archived graph file.
 
 The two flat encoders passed the training, checkpoint-reload, and short simulator checks. Their 10 formal training runs started on AutoDL at 04:44 UTC on December 8, 2026. Five fresh Temporal GNN + BC runs for seeds 101–105 were then queued on the same graph dataset and training protocol. The detached launcher was verified after logout and will start the five runs when all 10 flat runs finish. Each later reranking comparison uses the newly trained Temporal GNN checkpoint from the same seed in both arms. The formal simulator evaluation is pending an initial-state check. One of three sampled scenes produced a different state hash from the reference archive.
 
 Five fresh BC-RNN runs for seeds 101–105 were queued at 05:17 UTC on December 8, 2026. They use the original low-dimensional observations from the same 1,000 D1 demonstrations and start after the Temporal GNN queue finishes. The four BC models now account for 20 formal training runs.
+
+At 07:19 UTC on December 8, six BC runs had reached their final checkpoints. Flat GRU and History MLP had each finished seeds 101–103. The Temporal GNN and BC-RNN launchers were still waiting for their prerequisites.
 
 `CHECKING` marks a stage's final review; `DONE` marks a closed stage.

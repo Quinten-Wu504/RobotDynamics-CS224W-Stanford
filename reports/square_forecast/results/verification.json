@@ -1,0 +1,16 @@
+{
+  "trained_runs": 60,
+  "validated_reloads": 60,
+  "test_prediction_sets": 124,
+  "test_episode_artifacts_verified": 124,
+  "independently_recomputed_primary_scores": 124,
+  "verified_summary_rows": 24,
+  "predictor_model": "temporal_gnn",
+  "selection_before_test_access": true,
+  "training_source": "b1daabf289ec6a537f94bb05423d5c6081edd898",
+  "pipeline_started_utc": "2026-12-07T18:57:04Z",
+  "pipeline_finished_utc": "2026-12-08T06:50:54Z",
+  "pipeline_exit": 0,
+  "source_commit": "b1daabf289ec6a537f94bb05423d5c6081edd898",
+  "working_tree_dirty": false
+}

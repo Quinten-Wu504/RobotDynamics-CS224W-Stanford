@@ -1,0 +1,1686 @@
+{
+  "protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f",
+  "manifest_sha256": "2d5de75ad87e95c60e392d80c162c85194ad424c9a99b847eed233c945ba4908",
+  "runs": [
+    {
+      "run_id": "temporal_gnn_supervised_n80_s101",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 101,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n80_s101",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 101,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n80_s101",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 101,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n80_s101",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 101,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_gnn_supervised_n80_s102",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 102,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n80_s102",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 102,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n80_s102",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 102,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n80_s102",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 102,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_gnn_supervised_n80_s103",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 103,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n80_s103",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 103,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n80_s103",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 103,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n80_s103",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 103,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_gnn_supervised_n80_s104",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 104,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n80_s104",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 104,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n80_s104",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 104,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n80_s104",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 104,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_gnn_supervised_n80_s105",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 105,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n80_s105",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 105,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n80_s105",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 105,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n80_s105",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 105,
+        "train_fraction": "0.1",
+        "train_episodes": 80,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_gnn_supervised_n200_s101",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 101,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n200_s101",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 101,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n200_s101",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 101,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n200_s101",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 101,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_gnn_supervised_n200_s102",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 102,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n200_s102",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 102,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n200_s102",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 102,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n200_s102",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 102,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_gnn_supervised_n200_s103",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 103,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n200_s103",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 103,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n200_s103",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 103,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n200_s103",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 103,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_gnn_supervised_n200_s104",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 104,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n200_s104",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 104,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n200_s104",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 104,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n200_s104",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 104,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_gnn_supervised_n200_s105",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 105,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n200_s105",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 105,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n200_s105",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 105,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n200_s105",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 105,
+        "train_fraction": "0.25",
+        "train_episodes": 200,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_gnn_supervised_n800_s101",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 101,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n800_s101",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 101,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n800_s101",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 101,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n800_s101",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 101,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_gnn_supervised_n800_s102",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 102,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n800_s102",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 102,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n800_s102",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 102,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n800_s102",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 102,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_gnn_supervised_n800_s103",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 103,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n800_s103",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 103,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n800_s103",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 103,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n800_s103",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 103,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_gnn_supervised_n800_s104",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 104,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n800_s104",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 104,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n800_s104",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 104,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n800_s104",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 104,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_gnn_supervised_n800_s105",
+      "model": "temporal_gnn",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 105,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "temporal_no_messages_supervised_n800_s105",
+      "model": "temporal_no_messages",
+      "method": "supervised",
+      "role": "core",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 105,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "history_mlp_supervised_n800_s105",
+      "model": "history_mlp",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 105,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    },
+    {
+      "run_id": "gru_supervised_n800_s105",
+      "model": "gru",
+      "method": "supervised",
+      "role": "non_graph_control",
+      "config": {
+        "mode": "formal",
+        "device": "cuda",
+        "history": 4,
+        "horizons": [
+          1,
+          5,
+          10
+        ],
+        "pretrain_epochs": 10,
+        "finetune_epochs": 30,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "cpu_threads": 4,
+        "ema_momentum": 0.99,
+        "seed": 105,
+        "train_fraction": "1.0",
+        "train_episodes": 800,
+        "formal_protocol_sha256": "9879c84470fcc86951b9e4c88cf9279039e6052163e7509e89874f98ec70649f"
+      }
+    }
+  ]
+}
