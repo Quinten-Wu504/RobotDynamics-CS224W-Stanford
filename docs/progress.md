@@ -62,6 +62,6 @@ The two flat encoders passed the training, checkpoint-reload, and short simulato
 
 Five fresh BC-RNN runs for seeds 101–105 were queued at 05:17 UTC on December 8, 2026. They use the original low-dimensional observations from the same 1,000 D1 demonstrations and start after the Temporal GNN queue finishes. The four BC models now account for 20 formal training runs.
 
-At 07:19 UTC on December 8, six BC runs had reached their final checkpoints. Flat GRU and History MLP had each finished seeds 101–103. The Temporal GNN and BC-RNN launchers were still waiting for their prerequisites.
+At 11:45 UTC on December 8, **15 of 20 pure-BC training runs** had reached their final checkpoints. All five seeds were complete for flat GRU, History MLP, and Temporal GNN. Both of their training queues exited successfully. The BC-RNN queue had started, and seed 101 had completed epoch 246 of 300. All four policies are awaiting formal simulator evaluation.
 
 `CHECKING` marks a stage's final review; `DONE` marks a closed stage.
