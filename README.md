@@ -27,13 +27,13 @@ With 800 demonstrations, the Temporal GNN reduced mean error relative to GRU by 
 
 We compare an LSTM-based BC-RNN, flat GRU, History MLP, and Temporal GNN on Square D1. The flat GRU, History MLP, and Temporal GNN receive the same physical state information and use the same type of action head. Each policy executes one action at a time. The outcome is assembly success in simulation.
 
-**Result.** The matched four-policy comparison is pending.
+On 100 shared D1 scenes per checkpoint, the mean assembly success rates across five seeds were **67.2%** for Temporal GNN + BC, **65.2%** for BC-RNN, **30.0%** for flat GRU + BC, and **16.4%** for History MLP + BC. The paired 95% intervals favor Temporal GNN over both flat encoders. Its 2.0-point difference from BC-RNN has an interval of −8.2 to 11.4 points. [Simulator results](reports/square_bc/formal_results.md#pure-behavior-cloning)
 
 ### Choosing actions with predicted outcomes
 
 We compare the same BC policy with and without prediction-based reranking on paired initial scenes. The D0 validation demonstrations selected the Temporal GNN as the predictor. The primary outcome is the difference in assembly success rate. This experiment tests whether using predicted outcomes to choose between nearby actions helps the robot finish the task.
 
-**Result.** The paired simulation comparison is pending.
+On a second pool of 100 shared D1 scenes per seed, the supervised Temporal GNN forecast raised mean success from **63.0% to 65.4%**. Across 500 pairs, reranking turned 28 failures into successes and 16 successes into failures. The paired 95% interval for the gain was **−1.8 to 6.8 percentage points**. [Paired reranking results](reports/square_bc/formal_results.md#candidate-reranking-with-a-supervised-forecast)
 
 ## Earlier work and reproduction
 

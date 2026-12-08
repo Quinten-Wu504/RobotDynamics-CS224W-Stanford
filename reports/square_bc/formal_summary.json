@@ -1,0 +1,190 @@
+{
+  "smoke": false,
+  "training_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "scene_counts": {
+    "bc": 100,
+    "rerank": 100
+  },
+  "all_initial_states_matched_within_pool": true,
+  "policies": {
+    "bc_rnn": {
+      "per_seed_success_pct": [
+        67,
+        72,
+        68,
+        63,
+        56.00000000000001
+      ],
+      "mean_success_pct": 65.2,
+      "seed_sd_pp": 6.05805249234438,
+      "rollouts": 500,
+      "physics_errors": 0
+    },
+    "flat_gru": {
+      "per_seed_success_pct": [
+        31,
+        25,
+        22,
+        35,
+        37
+      ],
+      "mean_success_pct": 30,
+      "seed_sd_pp": 6.4031242374328485,
+      "rollouts": 500,
+      "physics_errors": 0
+    },
+    "history_mlp": {
+      "per_seed_success_pct": [
+        20,
+        18,
+        21,
+        11,
+        12
+      ],
+      "mean_success_pct": 16.4,
+      "seed_sd_pp": 4.61519230368573,
+      "rollouts": 500,
+      "physics_errors": 0
+    },
+    "temporal_bc": {
+      "per_seed_success_pct": [
+        68,
+        65,
+        63,
+        72,
+        68
+      ],
+      "mean_success_pct": 67.2,
+      "seed_sd_pp": 3.420526275297414,
+      "rollouts": 500,
+      "physics_errors": 0
+    },
+    "pure": {
+      "per_seed_success_pct": [
+        64,
+        55.00000000000001,
+        73,
+        73,
+        50
+      ],
+      "mean_success_pct": 63,
+      "seed_sd_pp": 10.416333327999828,
+      "rollouts": 500,
+      "physics_errors": 0,
+      "lifted_rollouts": 446,
+      "aligned_rollouts": 393,
+      "candidate_choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_score_ms": null
+    },
+    "rerank": {
+      "per_seed_success_pct": [
+        65,
+        60,
+        71,
+        75,
+        56.00000000000001
+      ],
+      "mean_success_pct": 65.4,
+      "seed_sd_pp": 7.765307463326868,
+      "rollouts": 500,
+      "physics_errors": 0,
+      "lifted_rollouts": 446,
+      "aligned_rollouts": 398,
+      "candidate_choices": [
+        51,
+        8062,
+        3867,
+        2735,
+        3516,
+        4198,
+        1641
+      ],
+      "mean_score_ms": 4.202414670201521
+    }
+  },
+  "paired_bc": [
+    {
+      "difference": "temporal_bc minus bc_rnn",
+      "mean_difference_pp": 2,
+      "seed_differences_pp": [
+        1,
+        -7,
+        -5,
+        9,
+        12
+      ],
+      "exploratory_ci95_pp": [
+        -8.204999999999998,
+        11.4
+      ]
+    },
+    {
+      "difference": "temporal_bc minus flat_gru",
+      "mean_difference_pp": 37.2,
+      "seed_differences_pp": [
+        37,
+        40,
+        41,
+        37,
+        31
+      ],
+      "exploratory_ci95_pp": [
+        28.995,
+        45.20499999999998
+      ]
+    },
+    {
+      "difference": "temporal_bc minus history_mlp",
+      "mean_difference_pp": 50.8,
+      "seed_differences_pp": [
+        48,
+        47,
+        42,
+        61,
+        56
+      ],
+      "exploratory_ci95_pp": [
+        41,
+        60
+      ]
+    }
+  ],
+  "paired_reranking": {
+    "difference": "rerank minus pure",
+    "mean_difference_pp": 2.4,
+    "seed_differences_pp": [
+      1,
+      5,
+      -2,
+      2,
+      6
+    ],
+    "exploratory_ci95_pp": [
+      -1.8,
+      6.8
+    ],
+    "rescues": 28,
+    "regressions": 16
+  },
+  "total_rollouts": 3000,
+  "original_bc_archive_matching_initial_states": 89,
+  "finished_utc": "2026-12-08T15:40:35Z",
+  "started_utc": "2026-12-08T15:04:08Z",
+  "manifest_sha256": "a64ca54539e4af9b199d70790dd0cf68e66f4fc3591a69187b96965932b2556e",
+  "evaluator_sha256": "aeea8cf2cbe8ee4cf915ebf0bd8a21d858acc42110afae598909d6b1b8d116da",
+  "predictor_selection_sha256": "6a626bf89a6c23ab705fbfe6531c06ec5394546eb48eee31c6487deb2d8db504"
+}
