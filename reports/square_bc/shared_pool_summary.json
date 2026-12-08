@@ -1,0 +1,154 @@
+{
+  "scene_start": 950000,
+  "scene_count": 100,
+  "training_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "all_state_and_fixture_hashes_matched": true,
+  "reused_rollouts": 2000,
+  "new_rollouts": 500,
+  "source_manifest_sha256": "a64ca54539e4af9b199d70790dd0cf68e66f4fc3591a69187b96965932b2556e",
+  "source_summary_sha256": "62bb442353a15f126001db26e371ff0eab9c12ef1e5e8ec8ce90601d168f6809",
+  "shared_pool_manifest_sha256": "6d5a223ef7a6044346e1042faeb4e46c960ac9abade4172e896be37623d03e15",
+  "policies": {
+    "bc_rnn": {
+      "per_seed_successes": [
+        67,
+        72,
+        68,
+        63,
+        56
+      ],
+      "mean_success_pct": 65.2,
+      "seed_sd_pp": 6.05805249234438,
+      "physics_errors": 0
+    },
+    "flat_gru": {
+      "per_seed_successes": [
+        31,
+        25,
+        22,
+        35,
+        37
+      ],
+      "mean_success_pct": 30,
+      "seed_sd_pp": 6.4031242374328485,
+      "physics_errors": 0
+    },
+    "history_mlp": {
+      "per_seed_successes": [
+        20,
+        18,
+        21,
+        11,
+        12
+      ],
+      "mean_success_pct": 16.4,
+      "seed_sd_pp": 4.61519230368573,
+      "physics_errors": 0
+    },
+    "temporal_bc": {
+      "per_seed_successes": [
+        68,
+        65,
+        63,
+        72,
+        68
+      ],
+      "mean_success_pct": 67.2,
+      "seed_sd_pp": 3.420526275297414,
+      "physics_errors": 0
+    },
+    "rerank": {
+      "per_seed_successes": [
+        70,
+        65,
+        65,
+        76,
+        64
+      ],
+      "mean_success_pct": 68,
+      "seed_sd_pp": 5.049752469181039,
+      "physics_errors": 0
+    }
+  },
+  "paired": [
+    {
+      "difference": "rerank minus bc_rnn",
+      "mean_difference_pp": 2.8,
+      "seed_differences_pp": [
+        3,
+        -7,
+        -3,
+        13,
+        8
+      ],
+      "exploratory_ci95_pp": [
+        -7,
+        12.2
+      ]
+    },
+    {
+      "difference": "rerank minus flat_gru",
+      "mean_difference_pp": 38,
+      "seed_differences_pp": [
+        39,
+        40,
+        43,
+        41,
+        27
+      ],
+      "exploratory_ci95_pp": [
+        28.2,
+        46.80499999999997
+      ]
+    },
+    {
+      "difference": "rerank minus history_mlp",
+      "mean_difference_pp": 51.6,
+      "seed_differences_pp": [
+        50,
+        47,
+        44,
+        65,
+        52
+      ],
+      "exploratory_ci95_pp": [
+        41.8,
+        61
+      ]
+    },
+    {
+      "difference": "rerank minus temporal_bc",
+      "mean_difference_pp": 0.8,
+      "seed_differences_pp": [
+        2,
+        0,
+        2,
+        4,
+        -4
+      ],
+      "exploratory_ci95_pp": [
+        -3.405,
+        5
+      ]
+    }
+  ],
+  "rescues": 25,
+  "regressions": 21,
+  "rerank_candidate_choices": [
+    31,
+    7749,
+    4394,
+    2163,
+    3324,
+    2633,
+    1093
+  ],
+  "started_utc": "2026-12-08T16:00:20Z",
+  "finished_utc": "2026-12-08T16:10:58Z"
+}

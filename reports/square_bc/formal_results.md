@@ -1,10 +1,10 @@
 # Square D1 simulator results
 
-The simulator suite completed 3,000 rollouts with zero physics errors. Each row uses seeds 101–105 and 100 scenes per seed. All initial-state and fixture hashes matched within each scene pool. The results were recomputed from the individual episodes. [Machine-readable results and run hashes](formal_summary.json)
+The original simulator suite completed 3,000 rollouts, and a follow-up added 500 reranking rollouts on the shared BC scene pool. All 3,500 rollouts completed with zero physics errors. Each row uses seeds 101–105 and 100 scenes per seed. Initial-state and fixture hashes matched within each scene pool. [Original suite](formal_summary.json) · [Shared-pool follow-up](shared_pool_summary.json)
 
-## Pure behavior cloning
+## Shared-scene policy comparison
 
-All four policies use a checkpoint from epoch 300. The flat GRU, History MLP, and Temporal GNN use the same physical state information. BC-RNN uses the original low-dimensional observations. The evaluation scenes were 950000–950099.
+The four BC policies use checkpoints from epoch 300. The flat GRU, History MLP, and Temporal GNN use the same physical state information. BC-RNN uses the original low-dimensional observations. The evaluation scenes were 950000–950099 for all five rows. Reranking uses the same Temporal GNN BC checkpoint per seed and the forecast selected on D0.
 
 | Policy | 101 | 102 | 103 | 104 | 105 | Mean ± sample SD |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -12,8 +12,11 @@ All four policies use a checkpoint from epoch 300. The flat GRU, History MLP, an
 | Flat GRU + BC | 31% | 25% | 22% | 35% | 37% | 30.0% ± 6.4 pp |
 | History MLP + BC | 20% | 18% | 21% | 11% | 12% | 16.4% ± 4.6 pp |
 | Temporal GNN + BC | 68% | 65% | 63% | 72% | 68% | 67.2% ± 3.4 pp |
+| Temporal GNN + BC with forecast reranking | 70% | 65% | 65% | 76% | 64% | 68.0% ± 5.0 pp |
 
 Temporal GNN improved on flat GRU by 37.2 percentage points (paired 95% interval 29.0 to 45.2) and on History MLP by 50.8 points (41.0 to 60.0). Its difference from BC-RNN was 2.0 points (−8.2 to 11.4). The current four policies shared all 100 initial states. Of those, 89 had the same state hash as in the earlier archive.
+
+The follow-up kept the predictor and candidate-scoring rule from the independent evaluation. On the shared BC pool, reranking raised success from 336/500 to 340/500. It turned 25 failures into successes and 21 successes into failures. The mean paired gain was **0.8 percentage points** (95% interval **−3.4 to 5.0 points**).
 
 ## Candidate reranking with a supervised forecast
 
