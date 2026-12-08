@@ -58,6 +58,6 @@ The four-model validation check passed. The 60-run forecast matrix started on Au
 
 The pure-BC graph conversion finished for all 1,000 Square D1 demonstrations and 152,400 frames. Replay checks passed, all graph values were finite, and actions, rewards, and termination flags matched the raw data exactly. The rebuilt HDF5 has a different byte-level hash from the archived graph file.
 
-The two flat encoders passed the training, checkpoint-reload, and short simulator checks. All 10 formal BC training runs were queued on AutoDL at 04:44 UTC on December 8, 2026. The detached driver was verified after logout, with the first flat GRU advancing through its early epochs. The formal simulator evaluation is pending an initial-state check. One of three sampled scenes produced a different state hash from the reference archive.
+The two flat encoders passed the training, checkpoint-reload, and short simulator checks. Their 10 formal training runs started on AutoDL at 04:44 UTC on December 8, 2026. Five fresh Temporal GNN + BC runs for seeds 101–105 were then queued on the same graph dataset and training protocol. The detached launcher was verified after logout and will start the five runs when all 10 flat runs finish. Each later reranking comparison uses the newly trained Temporal GNN checkpoint from the same seed in both arms. The formal simulator evaluation is pending an initial-state check. One of three sampled scenes produced a different state hash from the reference archive.
 
 `CHECKING` marks a stage's final review; `DONE` marks a closed stage.
