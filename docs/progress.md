@@ -51,6 +51,7 @@ The follow-up [Square D1 closed-loop study](square_policy_protocol.md) is comple
 | Square forecasts | Three data sizes, four models, and five seeds | DONE |
 | Square pure BC | Compare the policy encoders under the shared BC protocol | DONE |
 | Square candidate reranking | Paired evaluation of one fixed BC policy and the selected forecast model | DONE |
+| Square SVReg | Harish's latent scorer and matched global, edge, and geometry-only predictors | RUNNING |
 
 [Experiment plan](square_prediction_control_plan.md) · [Forecast run record](../reports/square_forecast/README.md)
 
@@ -71,5 +72,7 @@ The formal simulator suite started at 15:04 UTC on December 8. It evaluates the 
 The suite finished at 15:40 UTC with 2,000 pure BC rollouts and 1,000 paired reranking rollouts. Initial states and fixture hashes matched within both test pools. All 3,000 rollouts were free of physics errors. Temporal GNN + BC achieved 67.2% on the four-policy comparison. Forecast reranking moved success from 63.0% to 65.4% on its own paired pool. The paired 95% interval on that difference includes zero. [Formal results and verification](../reports/square_bc/formal_results.md)
 
 The shared-pool follow-up finished at 16:10 UTC on December 8. We ran 500 additional reranking rollouts on scenes 950000–950099 and matched all reset and fixture hashes to the completed BC rollouts. Mean success was 68.0%, up from 67.2% for the same Temporal GNN BC on those scenes. The paired 95% interval for the 0.8-point gain was −3.4 to 5.0 points. [Five-policy comparison](../reports/square_bc/formal_results.md#shared-scene-policy-comparison)
+
+The two SVReg queues started at 16:43 UTC on December 8, 2026. The short checks ran through both training and simulator scoring, with eight rollouts across the four variants and matching reset and fixture hashes. The full queues run 20 fits and 2,000 additional rollouts on scenes 950000–950099. They write per-seed results and a paired summary to persistent storage. [SVReg protocol](square_svreg_protocol.md)
 
 `CHECKING` marks a stage's final review; `DONE` marks a closed stage.

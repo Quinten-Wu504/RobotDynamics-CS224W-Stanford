@@ -35,6 +35,8 @@ We compare the same BC policy with and without prediction-based reranking on pai
 
 On the same scenes as the four-policy comparison, forecast reranking raised mean success from **67.2% to 68.0%** (paired 95% interval **−3.4 to 5.0 percentage points**). On the independent 100-scene pool, it raised success from **63.0% to 65.4%** (paired interval **−1.8 to 6.8 points**). [Results on both pools](reports/square_bc/formal_results.md#shared-scene-policy-comparison)
 
+We are testing whether regularizing the forecast representation with SVReg helps the robot choose actions. One comparison uses Harish's pooled latent representation and demonstration subgoals. The other uses the same geometry predictor to compare SVReg on the pooled graph and on the nut–peg relation, with an unregularized geometry control. All four variants use the same 100 initial scenes and five pure BC checkpoints as the shared-scene comparison. [SVReg experiments](docs/square_svreg_protocol.md)
+
 ## Earlier work and reproduction
 
 The [archived README](README_OLD.md) documents earlier experiments, including the Square, Stack, and GRAIL forecasting studies and a separate Square policy comparison. The [reproduction guide](docs/reproduction.md) covers data, setup, and evaluation for those experiments.

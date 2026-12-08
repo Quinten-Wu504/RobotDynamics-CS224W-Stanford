@@ -64,7 +64,7 @@ BC-RNN、平坦 GRU、History MLP 和 Temporal GNN **各从头训练种子 101�
 
 Square 交付三份结果：**三档数据量的五种子预测曲线、四种纯 BC 策略的对照表、纯 BC 与 BC + 入选预测器的配对闭环结果**。训练总量按 **80 次新增训练**规划，其中离线预测 60 次、纯 BC 20 次。保存数据划分、配置、代码版本、各种子结果和 checkpoint 记录。
 
-**SVReg 和 Stack 排在上述 Square 实验完成后的讨论中。** 到时根据结果决定是否做螺母–插柱边级 SVReg，以及哪些已验证的对照值得移植到 Stack。MSE、Diffusion 和 Flow 也留在扩展讨论中。
+Square 已进入 [SVReg 扩展实验](square_svreg_protocol.md)。这一步在同一批 Square 场景上比较 Harish 的潜变量重排，以及整图 SVReg、螺母–插柱边 SVReg 和只使用几何读出的预测器。Stack、MSE、Diffusion 和 Flow 留在后续讨论中。
 
 ## 5. 每个实验阶段完成后更新 README
 
