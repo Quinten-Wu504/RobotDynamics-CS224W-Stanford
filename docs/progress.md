@@ -49,7 +49,7 @@ The follow-up [Square D1 closed-loop study](square_policy_protocol.md) is comple
 | Stage | Scope | Status |
 | --- | --- | --- |
 | Square forecasts | Three data sizes, four models, and five seeds | DONE |
-| Square pure BC | Compare the policy encoders under the shared BC protocol | RUNNING |
+| Square pure BC | Compare the policy encoders under the shared BC protocol | TRAINING COMPLETE |
 | Square candidate reranking | Paired evaluation of one fixed BC policy and the selected forecast model | PLANNED |
 
 [Experiment plan](square_prediction_control_plan.md) · [Forecast run record](../reports/square_forecast/README.md)
@@ -63,5 +63,7 @@ The two flat encoders passed the training, checkpoint-reload, and short simulato
 Five fresh BC-RNN runs for seeds 101–105 were queued at 05:17 UTC on December 8, 2026. They use the original low-dimensional observations from the same 1,000 D1 demonstrations and start after the Temporal GNN queue finishes. The four BC models now account for 20 formal training runs.
 
 At 11:45 UTC on December 8, **15 of 20 pure-BC training runs** had reached their final checkpoints. All five seeds were complete for flat GRU, History MLP, and Temporal GNN. Both of their training queues exited successfully. The BC-RNN queue had started, and seed 101 had completed epoch 246 of 300. All four policies are awaiting formal simulator evaluation.
+
+At 13:16 UTC on December 8, **all 20 pure-BC training runs had finished**. Flat GRU, History MLP, Temporal GNN, and BC-RNN each have five epoch-300 checkpoints for seeds 101–105. All three queues exited with code 0. The four-policy formal simulator evaluation and the two-arm reranking comparison are pending.
 
 `CHECKING` marks a stage's final review; `DONE` marks a closed stage.
