@@ -60,4 +60,6 @@ The pure-BC graph conversion finished for all 1,000 Square D1 demonstrations and
 
 The two flat encoders passed the training, checkpoint-reload, and short simulator checks. Their 10 formal training runs started on AutoDL at 04:44 UTC on December 8, 2026. Five fresh Temporal GNN + BC runs for seeds 101–105 were then queued on the same graph dataset and training protocol. The detached launcher was verified after logout and will start the five runs when all 10 flat runs finish. Each later reranking comparison uses the newly trained Temporal GNN checkpoint from the same seed in both arms. The formal simulator evaluation is pending an initial-state check. One of three sampled scenes produced a different state hash from the reference archive.
 
+Five fresh BC-RNN runs for seeds 101–105 were queued at 05:17 UTC on December 8, 2026. They use the original low-dimensional observations from the same 1,000 D1 demonstrations and start after the Temporal GNN queue finishes. The four BC models now account for 20 formal training runs.
+
 `CHECKING` marks a stage's final review; `DONE` marks a closed stage.
