@@ -1,0 +1,289 @@
+{
+  "started_utc": "2026-12-09T06:29:46+00:00",
+  "finished_utc": "2026-12-09T10:03:10+00:00",
+  "exit_code": 0,
+  "training_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "scene_ranges": {
+    "validation": [
+      2710000,
+      2710029
+    ],
+    "shared": [
+      950000,
+      950099
+    ],
+    "confirmation": [
+      2720000,
+      2720099
+    ]
+  },
+  "validation": {
+    "checkpoints": {
+      "delta": {
+        "101": 10000,
+        "102": 20000,
+        "103": 30000,
+        "104": 30000,
+        "105": 20000
+      },
+      "absolute": {
+        "101": 30000,
+        "102": 20000,
+        "103": 30000,
+        "104": 30000,
+        "105": 30000
+      },
+      "absolute_edge_svreg": {
+        "101": 30000,
+        "102": 30000,
+        "103": 20000,
+        "104": 30000,
+        "105": 30000
+      }
+    },
+    "successes_per_seed_out_of_30": {
+      "delta": [
+        15,
+        16,
+        18,
+        18,
+        19
+      ],
+      "absolute": [
+        21,
+        15,
+        14,
+        16,
+        18
+      ],
+      "absolute_edge_svreg": [
+        15,
+        20,
+        13,
+        23,
+        18
+      ]
+    },
+    "selected_family": "absolute_edge_svreg"
+  },
+  "assembly_success": {
+    "shared": {
+      "methods": {
+        "delta": {
+          "seed_successes": [
+            28,
+            45,
+            57,
+            51,
+            44
+          ],
+          "mean_pct": 45,
+          "sd_pp": 10.839741694339397
+        },
+        "absolute": {
+          "seed_successes": [
+            52,
+            47,
+            61,
+            57,
+            42
+          ],
+          "mean_pct": 51.800000000000004,
+          "sd_pp": 7.596051605933177
+        },
+        "absolute_edge_svreg": {
+          "seed_successes": [
+            49,
+            42,
+            37,
+            57,
+            58
+          ],
+          "mean_pct": 48.6,
+          "sd_pp": 9.181503144910423
+        },
+        "pure_bc": {
+          "seed_successes": [
+            68,
+            65,
+            63,
+            72,
+            68
+          ],
+          "mean_pct": 67.2,
+          "sd_pp": 3.4205262752974126
+        }
+      },
+      "paired": [
+        {
+          "difference": "delta minus pure_bc",
+          "mean_difference_pp": -22.2,
+          "seed_differences_pp": [
+            -40,
+            -20,
+            -6,
+            -21,
+            -24
+          ],
+          "exploratory_ci95_pp": [
+            -34.4,
+            -9.795000000000028
+          ]
+        },
+        {
+          "difference": "absolute minus pure_bc",
+          "mean_difference_pp": -15.4,
+          "seed_differences_pp": [
+            -16,
+            -18,
+            -2,
+            -15,
+            -26
+          ],
+          "exploratory_ci95_pp": [
+            -25,
+            -4.8
+          ]
+        },
+        {
+          "difference": "absolute_edge_svreg minus pure_bc",
+          "mean_difference_pp": -18.6,
+          "seed_differences_pp": [
+            -19,
+            -23,
+            -26,
+            -15,
+            -10
+          ],
+          "exploratory_ci95_pp": [
+            -27.4,
+            -9.4
+          ]
+        },
+        {
+          "difference": "absolute minus delta",
+          "mean_difference_pp": 6.8,
+          "seed_differences_pp": [
+            24,
+            2,
+            4,
+            6,
+            -2
+          ],
+          "exploratory_ci95_pp": [
+            -4.2,
+            18
+          ]
+        },
+        {
+          "difference": "absolute_edge_svreg minus absolute",
+          "mean_difference_pp": -3.2,
+          "seed_differences_pp": [
+            -3,
+            -5,
+            -24,
+            0,
+            16
+          ],
+          "exploratory_ci95_pp": [
+            -16.6,
+            9.6
+          ]
+        }
+      ]
+    },
+    "confirmation": {
+      "methods": {
+        "absolute_edge_svreg": {
+          "seed_successes": [
+            48,
+            43,
+            40,
+            48,
+            48
+          ],
+          "mean_pct": 45.4,
+          "sd_pp": 3.7148351242013407
+        },
+        "pure_bc": {
+          "seed_successes": [
+            64,
+            60,
+            64,
+            65,
+            51
+          ],
+          "mean_pct": 60.8,
+          "sd_pp": 5.805170109479998
+        }
+      },
+      "paired": [
+        {
+          "difference": "absolute_edge_svreg minus pure_bc",
+          "mean_difference_pp": -15.4,
+          "seed_differences_pp": [
+            -16,
+            -17,
+            -24,
+            -17,
+            -3
+          ],
+          "exploratory_ci95_pp": [
+            -25.4,
+            -6.2
+          ]
+        }
+      ]
+    }
+  },
+  "verification": {
+    "summary_sha256": "fbe449e738eaf4e64651199b16b05c6deaa760453067b685d95e4ef01ed3d899",
+    "selection_sha256": "c57e82940b3eafc70259adbc64a2ca3c36fbf6f130bd32729dd52ee1d6e3c3ad",
+    "baseline_manifest_sha256": "a64ca54539e4af9b199d70790dd0cf68e66f4fc3591a69187b96965932b2556e",
+    "verified_checkpoints": 45,
+    "verified_training_runs": 15,
+    "validation_rollouts": 1350,
+    "shared_rollouts": 1500,
+    "confirmation_rollouts": 1000,
+    "reused_baseline_rollouts": 500,
+    "physics_errors": 0,
+    "verified_paired_contrasts": 6,
+    "phase_counts": {
+      "shared": {
+        "delta": {
+          "approached": 491,
+          "lifted": 400,
+          "aligned": 336
+        },
+        "absolute": {
+          "approached": 488,
+          "lifted": 440,
+          "aligned": 359
+        },
+        "absolute_edge_svreg": {
+          "approached": 485,
+          "lifted": 426,
+          "aligned": 339
+        },
+        "pure_bc": {}
+      },
+      "confirmation": {
+        "absolute_edge_svreg": {
+          "approached": 487,
+          "lifted": 402,
+          "aligned": 325
+        },
+        "pure_bc": {
+          "lifted": 444,
+          "aligned": 379
+        }
+      }
+    }
+  }
+}

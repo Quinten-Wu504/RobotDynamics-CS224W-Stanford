@@ -86,6 +86,19 @@ We evaluate Harish's latent subgoal scorer and three geometric predictors on the
 
 Geometry only had the highest observed success rate, **+1.8 pp** versus pure BC (paired 95% interval **−2.6 to +6.4 pp**). Edge SVReg had lower D0 validation errors than global SVReg, and their assembly success difference was **+0.4 pp** (paired 95% interval **−3.6 to +3.8 pp**). This comparison leaves the effect of SVReg on assembly success uncertain. [Full SVReg results and verification](reports/square_svreg/README.md)
 
+## 5. Direct graph policies for the full assembly
+
+We trained a graph actor with separate action heads for approach, grasp and transport, and insertion. It chooses translation, rotation, and the gripper command at every step. We compared original delta commands, object-frame absolute targets, and absolute targets plus edge SVReg. Each arm used seeds 101–105 and the same shared scenes as pure BC. [Direct graph-policy protocol](docs/square_graph_actor_protocol.md)
+
+| Policy | Shared scenes | Fresh confirmation scenes |
+| --- | ---: | ---: |
+| **Pure Temporal GNN + BC** | **67.2% ± 3.4 pp** | **60.8% ± 5.8 pp** |
+| GNN + delta actions | 45.0% ± 10.8 pp | — |
+| GNN + absolute pose targets | 51.8% ± 7.6 pp | — |
+| GNN + absolute targets and edge SVReg | 48.6% ± 9.2 pp | 45.4% ± 3.7 pp |
+
+The phase-conditioned actor had lower observed success than pure graph BC on both pools. Validation selected the edge-SVReg policy for fresh-scene confirmation. Its paired difference from pure BC on that pool was **−15.4 pp** (95% interval **−25.4 to −6.2 pp**). [Per-seed results and verification](reports/square_graph_actor/README.md)
+
 ## Earlier work and reproduction
 
 The earlier Square, Stack, and GRAIL forecasting studies and a separate Square policy comparison are documented in the archive. The reproduction guide covers data, setup, and evaluation. [Archived README](README_OLD.md) · [Reproduction guide](docs/reproduction.md) · [Project progress](docs/progress.md)

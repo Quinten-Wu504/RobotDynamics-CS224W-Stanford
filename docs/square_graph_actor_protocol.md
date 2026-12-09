@@ -26,4 +26,4 @@ Select a checkpoint for each arm and seed from steps 10,000, 20,000, and 30,000 
 
 The closest published reference is the low-dimensional MimicGen-data Square D1 result from DynaMimicGen. It reports 88.67% for BC-RNN and 86.67% for Diffusion Policy under absolute Cartesian control, with different demonstration counts and checkpoint selection. Compose by Focus motivates task-relevant graph edges for skill learning in a different manipulation benchmark. [DynaMimicGen](https://arxiv.org/pdf/2511.16223#page=22) · [Compose by Focus](https://computationalrobotics.seas.harvard.edu/SkillComposition/)
 
-The experiment is running. Performance conclusions require the paired simulator evaluations.
+All 15 fits and the paired simulator evaluations have finished. [Formal results](../reports/square_graph_actor/README.md)
