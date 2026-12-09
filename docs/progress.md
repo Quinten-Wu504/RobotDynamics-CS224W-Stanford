@@ -53,6 +53,7 @@ The follow-up [Square D1 closed-loop study](square_policy_protocol.md) is comple
 | Square candidate reranking | Paired evaluation of one fixed BC policy and the selected forecast model | DONE |
 | Square SVReg | Harish's latent scorer and matched global, edge, and geometry-only predictors | DONE |
 | Square graph action policy | Phase-specific action heads, Cartesian targets, and edge SVReg | DONE |
+| DynaMimicGen-style BC | Matched delta and absolute BC-RNN, BC-GNN, and BC-Temporal GNN | RUNNING |
 
 [Experiment plan](square_prediction_control_plan.md) · [Forecast run record](../reports/square_forecast/README.md)
 
@@ -81,5 +82,7 @@ The reference and geometry queues finished at 21:08 and 22:23 UTC on December 8.
 The direct graph-policy comparison started at 06:29 UTC on December 9. The short checks completed training and simulation for all three arms and matched the 30-step absolute and delta controller replay. The formal queue trains 15 policies and uses fixed validation resets to choose checkpoints before the shared-scene and fresh-scene evaluations. [Graph-policy protocol](square_graph_actor_protocol.md)
 
 The queue finished at 10:03 UTC on December 9 after 15 training runs and 3,850 new rollouts. Absolute targets had the highest observed success of the three new policies at 51.8% on the shared scenes. The validation-selected edge-SVReg policy reached 45.4% on fresh scenes, where pure graph BC reached 60.8%. All checkpoint and scene checks passed. [Direct graph-policy results](../reports/square_graph_actor/README.md)
+
+The DynaMimicGen-style comparison started at 10:25 UTC on December 9. All four models passed a short run with data preparation, fitting, checkpoint reload, and two simulator episodes with matching scene hashes. The seed-101 pilot trains on all 1,000 MimicGen D1 demonstrations. It uses the end-effector pose reached at the next logged frame for the absolute targets, and compares three absolute policies with a matched delta BC-RNN. [Pilot protocol](dynamimic_square_protocol.md)
 
 `CHECKING` marks a stage's final review; `DONE` marks a closed stage.
