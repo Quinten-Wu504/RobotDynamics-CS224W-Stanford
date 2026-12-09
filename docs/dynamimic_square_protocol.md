@@ -1,5 +1,19 @@
 # DynaMimicGen-style graph behavior cloning on Square D1
 
+## Reproduction with the upstream trainer
+
+The reproduction runs RoboMimic v0.5 at `ae5799f0fae05c4559ee1f9645b0f77eb5251929` with DynaMimicGen's public low-dimensional BC configuration. The flat BC-RNN uses the upstream policy unchanged. The graph policy replaces the two-layer LSTM with spatial message passing over gripper, nut, and peg nodes and causal convolutions over the same ten observation frames. Both policies use the original observation fields, five-component GMM decoder, likelihood loss, action normalization, optimizer, learning-rate schedule, and simulator rollout code. [DynaMimicGen configuration](https://github.com/automation-robotics-machines/DynaMimicGen/blob/3be112b205386307ef48fde05ce7f3b5513c7804/dmg/configs/bc_configs/low_dim/bc_rnn.json) · [RoboMimic training entry point](https://github.com/ARISE-Initiative/robomimic/blob/ae5799f0fae05c4559ee1f9645b0f77eb5251929/robomimic/scripts/train.py)
+
+The available input is the original MimicGen Square D1 archive. Replay its delta commands from each stored initial state. At each step, record the replayed observations before the action, the achieved world-frame grip-site pose after the action, and the original gripper command. The resulting HDF5 stores absolute Cartesian actions and sets the OSC controller to absolute mode. The converter records which source demonstrations completed assembly on replay. The published task-specific data and configurations for Table 7 are available from the authors on request. An author-supplied absolute-action HDF5 can be used directly via `DYN_SQUARE_ABSOLUTE_DATA`. [Paper appendix C](https://arxiv.org/html/2511.16223v1#A3) · [Reproducibility instructions](https://github.com/automation-robotics-machines/DynaMimicGen#reproducing-the-paper-results)
+
+Each arm runs 2,000 epochs with 100 updates per epoch, a batch size of 100, learning-rate decay at epoch 1,000, and 50 rollouts of up to 600 steps every 50 epochs. The queue runs both arms for each training seed from 101 through 105. The server's isolated RoboMimic checkout defers loading CLIP until a language input is provided, and the low-dimensional dataset supplies no language input. [Queue](../scripts/run_dynamimic_reproduction.sh) · [Replay and training adapter](../robot_dynamics/dynamimic_reproduction.py)
+
+```bash
+bash scripts/run_dynamimic_reproduction.sh /path/to/output 101 102 103 104 105
+```
+
+## Earlier 30,000-update pilot
+
 The low-dimensional Square D1 row in DynaMimicGen Table 7 reports 88.67% for BC-RNN using MimicGen trajectories and 94.00% using DynaMimicGen-generated trajectories. This pilot starts with the MimicGen dataset whose 1,000 demonstrations are already available. It uses the public low-dimensional configuration and the paper's description of action conversion as references. The task-specific assets for exact reproduction are available from the authors on request. [DynaMimicGen paper](https://arxiv.org/html/2511.16223v1#A5) · [Pinned public configuration](https://github.com/automation-robotics-machines/DynaMimicGen/blob/3be112b205386307ef48fde05ce7f3b5513c7804/dmg/configs/bc_configs/low_dim/bc_rnn.json)
 
 ## Action labels and inputs
