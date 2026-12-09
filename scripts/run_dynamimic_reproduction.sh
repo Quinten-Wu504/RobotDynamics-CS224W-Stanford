@@ -13,7 +13,7 @@ upstream=${DYN_REPRO_UPSTREAM:-$scratch/dynamimic-reproduction}
 venv=${SQUARE_VENV:-$scratch/RobotDynamics-CS224W-Stanford/.venv}
 py=$venv/bin/python
 raw=${SQUARE_D1_RAW:-$store/RobotDynamics-CS224W-Stanford-data/raw/square_d1.hdf5}
-dataset=${DYN_SQUARE_ABSOLUTE_DATA:-$output/replayed_d1.hdf5}
+dataset=${DYN_SQUARE_ABSOLUTE_DATA:-$output/replayed_controller_goals_d1.hdf5}
 template=$upstream/DynaMimicGen/dmg/configs/bc_configs/low_dim/bc_rnn.json
 export PYTHONPATH="$upstream/robomimic:$upstream/deps:$PWD"
 export LD_LIBRARY_PATH="$venv/native/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
@@ -25,11 +25,15 @@ flock -n 9
 rm -f -- "$output/exit_code.txt"
 trap 'printf "%s\n" "$?" >"$output/exit_code.txt"' EXIT
 flags=()
-limit=()
-if [[ ${DYN_REPRO_SMOKE:-0} == 1 ]]; then flags=(--smoke); limit=(--limit 3); fi
+prepare_flags=()
+if [[ ${DYN_REPRO_SMOKE:-0} == 1 ]]; then flags=(--smoke); prepare_flags=(--audit-only); fi
 if [[ -z ${DYN_SQUARE_ABSOLUTE_DATA:-} && ! -f $dataset ]]; then
     "$py" -m robot_dynamics.dynamimic_reproduction prepare --dataset "$raw" --output "$dataset" \
-        --workers "${DYN_REPLAY_WORKERS:-8}" "${limit[@]}" >"$output/logs/replay.log" 2>&1
+        --workers "${DYN_REPLAY_WORKERS:-8}" "${prepare_flags[@]}" >"$output/logs/replay.log" 2>&1
+fi
+if [[ -z ${DYN_SQUARE_ABSOLUTE_DATA:-} ]]; then
+    "$py" -m robot_dynamics.dynamimic_reproduction audit --dataset "$raw" --converted "$dataset" \
+        --output "$output/action_audit.json" >"$output/logs/action_audit.log" 2>&1
 fi
 if [[ -f $output/source.sha256 ]]; then
     sha256sum -c "$output/source.sha256"

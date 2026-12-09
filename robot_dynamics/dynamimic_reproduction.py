@@ -14,10 +14,25 @@ from torch import nn
 from torch.nn import functional as F
 
 from robot_dynamics.dynamimic_square import FIELDS, SceneEncoder
+from robot_dynamics.formal import write_json
 from robot_dynamics.rollout_square_policy import make_environment
 
 
 OBS_KEYS = (*FIELDS, "object")
+AUDIT_DEMOS = (0, 125, 250, 500, 750, 999)
+ACTION_SOURCE = "osc_controller_goal"
+
+
+def restore_demonstration(env, xml, state, *, delta):
+    env.reset()
+    env.reset_from_xml_string(env.edit_model_xml(xml))
+    env.sim.reset()
+    env.sim.set_state_from_flattened(state)
+    env.sim.forward()
+    robot = env.robots[0]
+    robot.controller.use_delta = delta
+    robot.controller.update_initial_joints(robot._joint_positions)
+    return env._get_observations(force_update=True)
 
 
 def replay_demo(job):
@@ -30,26 +45,18 @@ def replay_demo(job):
             commands = demo["actions"][:]
             xml = demo.attrs["model_file"]
 
-        env.reset()
-        env.reset_from_xml_string(env.edit_model_xml(xml))
-        env.sim.reset()
-        env.sim.set_state_from_flattened(original_states[0])
-        env.sim.forward()
-        for robot in env.robots:
-            robot.controller.update_initial_joints(robot._joint_positions)
+        observation = restore_demonstration(env, xml, original_states[0], delta=True)
         observations = {key: [] for key in OBS_KEYS}
         states, targets, rewards, dones = [], [], [], []
-        site = env.robots[0].eef_site_id
+        controller = env.robots[0].controller
         success = False
-        observation = env._get_observations(force_update=True)
         for command in commands:
             states.append(env.sim.get_state().flatten())
             for key in OBS_KEYS:
                 observations[key].append(observation["object-state" if key == "object" else key].copy())
             observation, reward, _, _ = env.step(command)
-            position = env.sim.data.site_xpos[site].copy()
-            rotation = Rotation.from_matrix(env.sim.data.site_xmat[site].reshape(3, 3)).as_rotvec()
-            targets.append(np.concatenate((position, rotation, command[-1:])))
+            rotation = Rotation.from_matrix(controller.goal_ori).as_rotvec()
+            targets.append(np.concatenate((controller.goal_pos, rotation, command[-1:])))
             completed = bool(env._check_success())
             success |= completed
             rewards.append(reward)
@@ -69,8 +76,8 @@ def prepare(args):
         names = sorted(raw["data"], key=lambda name: int(name.rsplit("_", 1)[1]))
     if metadata["env_name"] != "Square_D1" or len(names) != 1000:
         raise ValueError("Expected the original MimicGen Square D1 dataset with 1,000 demonstrations")
-    if args.limit is not None:
-        names = names[:args.limit]
+    if args.audit_only:
+        names = [f"demo_{index}" for index in AUDIT_DEMOS]
     absolute = deepcopy(metadata)
     absolute["env_kwargs"]["controller_configs"]["control_delta"] = False
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -79,8 +86,14 @@ def prepare(args):
     with ProcessPoolExecutor(max_workers=args.workers) as processes, h5py.File(temporary, "w") as output:
         data = output.create_group("data")
         data.attrs["env_args"] = json.dumps(absolute)
+        data.attrs["action_source"] = ACTION_SOURCE
         jobs = ((args.dataset, name, metadata) for name in names)
         for i, (name, xml, states, obs, actions, rewards, dones, success, drift) in enumerate(processes.map(replay_demo, jobs), 1):
+            if i % 25 == 0 or i == len(names):
+                print(f"Replayed {i}/{len(names)} demonstrations, {successful + int(success)} completed the task", flush=True)
+            if not success:
+                print(f"Excluded unsuccessful source replay {name}", flush=True)
+                continue
             demo = data.create_group(name)
             demo.attrs.update(model_file=xml, num_samples=len(actions), replay_succeeded=success, replay_state_max_error=drift)
             demo.create_dataset("states", data=states, compression="lzf")
@@ -91,12 +104,54 @@ def prepare(args):
             for key, values in obs.items():
                 observations.create_dataset(key, data=np.asarray(values, dtype=np.float32))
             total += len(actions)
-            successful += success
-            if i % 25 == 0 or i == len(names):
-                print(f"Replayed {i}/{len(names)} demonstrations, {successful} completed the task", flush=True)
+            successful += 1
         data.attrs["total"] = total
+        data.attrs["source_replays"] = len(names)
         data.attrs["successful_source_replays"] = successful
     temporary.replace(args.output)
+
+
+def audit(args):
+    with h5py.File(args.dataset, "r") as original, h5py.File(args.converted, "r") as converted:
+        raw, targets = original["data"], converted["data"]
+        metadata = json.loads(raw.attrs["env_args"])
+        absolute = json.loads(targets.attrs["env_args"])
+        if targets.attrs["action_source"] != ACTION_SOURCE or absolute["env_kwargs"]["controller_configs"]["control_delta"]:
+            raise ValueError("Expected replayed OSC goal commands and absolute control metadata")
+        env = make_environment(metadata, horizon=600)
+
+        def play(xml, state, actions, *, delta):
+            restore_demonstration(env, xml, state, delta=delta)
+            site = env.robots[0].eef_site_id
+            positions, solved = [], False
+            for action in actions:
+                env.step(action)
+                positions.append(env.sim.data.site_xpos[site].copy())
+                solved |= bool(env._check_success())
+            return np.asarray(positions), solved
+
+        rows = []
+        try:
+            for index in AUDIT_DEMOS:
+                name = f"demo_{index}"
+                source, goal = raw[name], targets[name]
+                initial = source["states"][0]
+                xml = source.attrs["model_file"]
+                baseline, delta_success = play(xml, initial, source["actions"][:], delta=True)
+                absolute_poses, abs_success = play(xml, initial, goal["actions"][:], delta=False)
+                error = float(np.linalg.norm(baseline - absolute_poses, axis=1).mean() * 100)
+                rows.append({"demo": name, "delta_success": delta_success, "absolute_success": abs_success,
+                             "mean_position_error_cm": error})
+        finally:
+            env.close()
+    result = {"source": ACTION_SOURCE, "demonstrations": rows}
+    write_json(args.output, result)
+    print(json.dumps(result, indent=2), flush=True)
+    trajectory_mismatch = any(
+        not row["delta_success"] or row["mean_position_error_cm"] >= 0.1 for row in rows
+    )
+    if trajectory_mismatch or not any(row["absolute_success"] for row in rows):
+        raise ValueError("Absolute controller goals failed the paired expert replay check")
 
 
 class GraphTemporalCore(nn.Module):
@@ -182,18 +237,20 @@ def main():
     commands = cli.add_subparsers(dest="command", required=True)
     prep = commands.add_parser("prepare")
     prep.add_argument("--workers", type=int, default=8)
-    prep.add_argument("--limit", type=int)
+    prep.add_argument("--audit-only", action="store_true")
+    verification = commands.add_parser("audit")
+    verification.add_argument("--converted", type=Path, required=True)
     training = commands.add_parser("train")
     training.add_argument("--template", type=Path, required=True)
     training.add_argument("--arm", choices=("rnn", "temporal_gnn"), required=True)
     training.add_argument("--seed", type=int, required=True)
     training.add_argument("--smoke", action="store_true")
     training.add_argument("--resume", action="store_true")
-    for command in (prep, training):
+    for command in (prep, verification, training):
         command.add_argument("--dataset", type=Path, required=True)
         command.add_argument("--output", type=Path, required=True)
     args = cli.parse_args()
-    {"prepare": prepare, "train": train}[args.command](args)
+    {"prepare": prepare, "audit": audit, "train": train}[args.command](args)
 
 
 if __name__ == "__main__":
