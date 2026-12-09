@@ -15,13 +15,17 @@ from torch import nn
 from robot_dynamics.data_audit import file_sha256
 from robot_dynamics.formal import write_json
 from robot_dynamics.rollout_square_policy import fixture_features, make_environment
+from robot_dynamics.square_graph_actor import EEF, NODES
+from robot_dynamics.train_square_graph_actor import absolute_goals
 
 
 ARMS = ("rnn_delta", "rnn", "gnn", "temporal_gnn")
+GOAL_ARMS = ("rnn_goal", "temporal_gnn_goal")
 FIELDS = ("robot0_eef_pos", "robot0_eef_quat", "robot0_gripper_qpos")
 HISTORY = 10
 BATCH = 100
 CHECKPOINTS = (2000, 10000, 20000, 30000)
+DATA_SCHEMA = 3
 
 
 class SceneEncoder(nn.Module):
@@ -80,7 +84,7 @@ class Policy(nn.Module):
 
         self.arm = arm
         initialize_obs_utils_with_obs_specs({"obs": {"low_dim": ["dyna_state"]}})
-        flat = arm in ("rnn", "rnn_delta")
+        flat = arm in ("rnn", "rnn_delta", "rnn_goal")
         # Preserve the same initial actor weights for the two recurrent encoders.
         with torch.random.fork_rng(devices=[]):
             self.encoder = nn.Identity() if flat else SceneEncoder()
@@ -136,20 +140,27 @@ def write_checkpoint(path, state):
     tmp.replace(path)
 
 
+def control_site_rotation(quaternion):
+    """Convert the recorded Panda hand frame to the OSC grip-site frame."""
+    return Rotation.from_quat(quaternion) * Rotation.from_rotvec([0, 0, -np.pi / 2])
+
+
 def prepare(args):
     if (args.output / "data.json").is_file():
         manifest = json.loads((args.output / "data.json").read_text())
         if (
             manifest["source"] != file_sha256(args.dataset)
             or manifest["smoke"] != args.smoke
+            or manifest.get("schema") != DATA_SCHEMA
         ):
             raise ValueError("Prepared source and requested data differ")
         return
-    observations, actions, delta_actions, ends = [], [], [], []
+    observations, actions, delta_actions, goals, ends = [], [], [], [], []
     normalized_rows = 0
     with h5py.File(args.dataset) as h5:
         dataset = h5["data"]
         metadata = json.loads(dataset.attrs["env_args"])
+        controller = metadata["env_kwargs"]["controller_configs"]
         names = sorted(dataset, key=lambda name: int(name.split("_")[-1]))
         if len(names) != 1000 or metadata["env_name"] != "Square_D1":
             raise ValueError(
@@ -163,9 +174,22 @@ def prepare(args):
             features = np.column_stack([obs[k][:-1] for k in (*FIELDS, "object")])
             # The policy learns the pose reached after the demonstrated action.
             target_pos = obs["robot0_eef_pos"][1:]
-            target_rot = Rotation.from_quat(obs["robot0_eef_quat"][1:]).as_rotvec()
+            tool_rotations = control_site_rotation(obs["robot0_eef_quat"][:])
+            target_rot = tool_rotations[1:].as_rotvec()
             delta = demo["actions"][:-1].astype(np.float32)
             labels = np.column_stack((target_pos, target_rot, delta[:, -1]))
+            current = np.zeros((len(delta), NODES, 12), dtype=np.float32)
+            current[:, EEF, :3] = features[:, :3]
+            current[:, EEF, 3:12] = tool_rotations[:-1].as_matrix().reshape(-1, 9)
+            reconstructed = absolute_goals(current, delta, controller)
+            goal_rot = Rotation.from_matrix(
+                reconstructed[:, 3:].reshape(-1, 3, 3)
+            ).as_rotvec()
+            goals.append(
+                np.column_stack((reconstructed[:, :3], goal_rot, delta[:, -1])).astype(
+                    np.float32
+                )
+            )
             if (
                 features.shape != (len(labels), 26)
                 or not np.isfinite(features).all()
@@ -177,19 +201,23 @@ def prepare(args):
             actions.append(labels.astype(np.float32))
             delta_actions.append(delta)
             ends.append(np.full(len(labels), normalized_rows - 1, dtype=np.int32))
-    targets = np.concatenate(actions)
-    low, high = targets.min(0), targets.max(0)
-    if np.any(high <= low):
-        raise ValueError("A train action coordinate is constant")
+    scales, normalized = {}, {}
+    for label, values in (("actions", actions), ("goals", goals)):
+        targets = np.concatenate(values)
+        low, high = targets.min(0), targets.max(0)
+        if np.any(high <= low):
+            raise ValueError(f"A train action coordinate is constant in {label}")
+        scales[label] = {"min": low.tolist(), "max": high.tolist()}
+        normalized[label] = torch.from_numpy(
+            ((targets - low) / (high - low) * 2 - 1).astype(np.float32)
+        )
     args.output.mkdir(parents=True, exist_ok=True)
     pack = args.output / "arrays.pt"
     write_checkpoint(
         pack,
         {
             "observations": torch.from_numpy(np.concatenate(observations)),
-            "actions": torch.from_numpy(
-                ((targets - low) / (high - low) * 2 - 1).astype(np.float32)
-            ),
+            **normalized,
             "delta_actions": torch.from_numpy(np.concatenate(delta_actions)),
             "end": torch.from_numpy(np.concatenate(ends)),
         },
@@ -203,8 +231,8 @@ def prepare(args):
             "demonstrations": len(names),
             "transitions": normalized_rows,
             "smoke": args.smoke,
-            "min": low.tolist(),
-            "max": high.tolist(),
+            "schema": DATA_SCHEMA,
+            "scales": scales,
         },
     )
 
@@ -246,7 +274,7 @@ def train(args):
         first = past["step"] + 1
     steps = 4 if args.smoke else args.steps
     horizon = torch.arange(HISTORY, device="cuda")
-    labels = pack["delta_actions" if args.arm == "rnn_delta" else "actions"]
+    labels = pack[action_field(args.arm)]
     losses = torch.zeros((), device="cuda")
     for step in range(first, steps + 1):
         start = torch.randint(
@@ -291,6 +319,12 @@ def observation_tensor(obs):
     )[None]
 
 
+def action_field(arm):
+    if arm == "rnn_delta":
+        return "delta_actions"
+    return "goals" if arm in GOAL_ARMS else "actions"
+
+
 @torch.inference_mode()
 def rollout(model, data, scene, horizon):
     import hashlib
@@ -312,7 +346,9 @@ def rollout(model, data, scene, horizon):
         env.robots[0].controller.use_delta = delta
         setup(scene + 1_000_000)
         memory = None
-        low, high = np.asarray(data["min"]), np.asarray(data["max"])
+        if not delta:
+            scale = data["scales"][action_field(model.arm)]
+            low, high = np.asarray(scale["min"]), np.asarray(scale["max"])
         for step in range(1, horizon + 1):
             if (step - 1) % HISTORY == 0:
                 memory = None
@@ -382,7 +418,7 @@ def main():
     prep.add_argument("--dataset", type=Path, required=True)
     fit = commands.add_parser("train")
     fit.add_argument("--data", type=Path, required=True)
-    fit.add_argument("--arm", choices=ARMS, required=True)
+    fit.add_argument("--arm", choices=(*ARMS, *GOAL_ARMS), required=True)
     fit.add_argument("--seed", type=int, default=101)
     fit.add_argument("--steps", type=int, choices=CHECKPOINTS, default=30000)
     test = commands.add_parser("evaluate")

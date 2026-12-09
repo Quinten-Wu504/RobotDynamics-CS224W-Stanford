@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-output=$(realpath -m "${1:?usage: run_dynamimic_square.sh OUTPUT [smoke|pilot]}")
+output=$(realpath -m "${1:?usage: run_dynamimic_square.sh OUTPUT [smoke|pilot|goal-smoke|goal]}")
 mode=${2:-pilot}
-[[ $mode == smoke || $mode == pilot ]] || exit 2
+case $mode in
+    smoke|pilot) arms=(rnn_delta rnn gnn temporal_gnn) ;;
+    goal-smoke|goal) arms=(rnn_goal temporal_gnn_goal) ;;
+    *) exit 2 ;;
+esac
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 store=${SQUARE_STORAGE:-/root/autodl-fs}
 scratch=${SQUARE_TMP:-/root/autodl-tmp}
@@ -25,18 +29,18 @@ date -u --iso-8601=seconds >"$output/start.txt"
 if [[ -f $output/source.sha256 ]]; then
     sha256sum -c "$output/source.sha256"
 else
-    sha256sum robot_dynamics/dynamimic_square.py scripts/run_dynamimic_square.sh >"$output/source.sha256"
+    sha256sum robot_dynamics/dynamimic_square.py robot_dynamics/train_square_graph_actor.py robot_dynamics/square_graph_actor.py scripts/run_dynamimic_square.sh >"$output/source.sha256"
 fi
 
 flags=()
-if [[ $mode == smoke ]]; then flags=(--smoke); fi
+if [[ $mode == *smoke ]]; then flags=(--smoke); fi
 "$py" -m robot_dynamics.dynamimic_square prepare --dataset "$dataset" --output "$output/data" "${flags[@]}" >"$output/logs/prepare.log" 2>&1
 
 run_arm() {
     local arm=$1 model=$output/models/$1 step
     local -a pipeline=("$py" -m robot_dynamics.dynamimic_square)
     echo "$arm started"
-    if [[ $mode == smoke ]]; then
+    if [[ $mode == *smoke ]]; then
         "${pipeline[@]}" train --data "$output/data" --arm "$arm" --output "$model" --smoke
         "${pipeline[@]}" evaluate --data "$output/data" --checkpoint "$model/step4.pt" \
             --scene-start 2800000 --episodes 2 --horizon 50 --output "$output/evaluation/${arm}_smoke.json"
@@ -54,7 +58,6 @@ run_arm() {
     done
 }
 
-arms=(rnn_delta rnn gnn temporal_gnn)
 children=()
 for arm in "${arms[@]}"; do
     run_arm "$arm" >>"$output/logs/$arm.log" 2>&1 &
@@ -64,19 +67,18 @@ failed=0
 for child in "${children[@]}"; do wait "$child" || failed=1; done
 (( failed == 0 )) || exit 1
 
-if [[ $mode == pilot ]]; then
-    "$py" - "$output" <<'PY'
+if [[ $mode != *smoke ]]; then
+    "$py" - "$output" "${arms[@]}" <<'PY'
 import json
 from pathlib import Path
 import sys
 
-from robot_dynamics.dynamimic_square import ARMS
 from robot_dynamics.formal import write_json
 
 root = Path(sys.argv[1])
 selection = {}
 fingerprints = None
-for arm in ARMS:
+for arm in sys.argv[2:]:
     results = []
     for step in (10000, 20000, 30000):
         rows = json.loads((root / 'evaluation' / f'{arm}_val_{step}.json').read_text())['episodes']
@@ -105,20 +107,19 @@ PY
     (( failed == 0 )) || exit 1
 fi
 
-"$py" - "$output" "$mode" <<'PY'
+"$py" - "$output" "$mode" "${arms[@]}" <<'PY'
 import json
 from pathlib import Path
 import sys
 
-from robot_dynamics.dynamimic_square import ARMS
 from robot_dynamics.formal import write_json
 
 root, mode = Path(sys.argv[1]), sys.argv[2]
-suffix = 'test' if mode == 'pilot' else 'smoke'
-scenes = list(range(2820000, 2820100) if mode == 'pilot' else range(2800000, 2800002))
+suffix = 'smoke' if mode.endswith('smoke') else 'test'
+scenes = list(range(2800000, 2800002) if suffix == 'smoke' else range(2820000, 2820100))
 reference = None
 arm_results = {}
-for arm in ARMS:
+for arm in sys.argv[3:]:
     saved = json.loads((root / 'evaluation' / f'{arm}_{suffix}.json').read_text())
     rows = saved['episodes']
     assert [r['scene'] for r in rows] == scenes
