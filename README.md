@@ -73,7 +73,18 @@ On the shared pool, **46 of 500 paired episodes** changed outcome, for a net gai
 
 ## 4. SVReg follow-up
 
-The follow-up evaluates Harish's latent subgoal scorer and three geometric predictors. The geometric comparison uses a geometry-only control and applies SVReg either to the pooled graph or to the nut–peg edge. All four variants use seeds 101–105 and the shared BC scene pool. Formal results are pending. [SVReg experiments](docs/square_svreg_protocol.md)
+We evaluate Harish's latent subgoal scorer and three geometric predictors on the shared BC scene pool. All four rerankers use the same frozen BC proposer per seed. The three geometric predictors share the training data, architecture, and scoring rule. The original forecast and pure BC rows provide the matched reference rates. [SVReg protocol](docs/square_svreg_protocol.md)
+
+| Policy | 101 | 102 | 103 | 104 | 105 | Mean success ± seed SD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pure Temporal GNN + BC | 68% | 65% | 63% | 72% | 68% | 67.2% ± 3.4 pp |
+| BC + original supervised forecast | 70% | 65% | 65% | 76% | 64% | 68.0% ± 5.0 pp |
+| BC + Harish's latent SVReg scorer | 67% | 67% | 63% | 69% | 54% | 64.0% ± 6.0 pp |
+| **BC + geometry only** | **70%** | **67%** | **66%** | **77%** | **65%** | **69.0% ± 4.8 pp** |
+| BC + geometry with global SVReg | 66% | 66% | 66% | 76% | 64% | 67.6% ± 4.8 pp |
+| BC + geometry with edge SVReg | 69% | 68% | 66% | 76% | 61% | 68.0% ± 5.4 pp |
+
+Geometry only had the highest observed success rate, **+1.8 pp** versus pure BC (paired 95% interval **−2.6 to +6.4 pp**). Edge SVReg had lower D0 validation errors than global SVReg, and their assembly success difference was **+0.4 pp** (paired 95% interval **−3.6 to +3.8 pp**). This comparison leaves the effect of SVReg on assembly success uncertain. [Full SVReg results and verification](reports/square_svreg/README.md)
 
 ## Earlier work and reproduction
 
