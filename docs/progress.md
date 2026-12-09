@@ -52,6 +52,7 @@ The follow-up [Square D1 closed-loop study](square_policy_protocol.md) is comple
 | Square pure BC | Compare the policy encoders under the shared BC protocol | DONE |
 | Square candidate reranking | Paired evaluation of one fixed BC policy and the selected forecast model | DONE |
 | Square SVReg | Harish's latent scorer and matched global, edge, and geometry-only predictors | DONE |
+| Square graph action policy | Phase-specific action heads, Cartesian targets, and edge SVReg | RUNNING |
 
 [Experiment plan](square_prediction_control_plan.md) · [Forecast run record](../reports/square_forecast/README.md)
 
@@ -76,5 +77,7 @@ The shared-pool follow-up finished at 16:10 UTC on December 8. We ran 500 additi
 The two SVReg queues started at 16:43 UTC on December 8, 2026. The short checks ran through both training and simulator scoring, with eight rollouts across the four variants and matching reset and fixture hashes. The full queues run 20 fits and 2,000 additional rollouts on scenes 950000–950099. They write per-seed results and a paired summary to persistent storage. [SVReg protocol](square_svreg_protocol.md)
 
 The reference and geometry queues finished at 21:08 and 22:23 UTC on December 8. Both exited normally. All 20 training runs and 2,000 new simulator rollouts passed the checkpoint and scene-pairing audit. The geometry-only reranker had the highest mean success at 69.0%, followed by edge SVReg at 68.0%, global SVReg at 67.6%, and Harish's scorer at 64.0%. The paired intervals include zero. [SVReg results and validation diagnostics](../reports/square_svreg/README.md)
+
+The direct graph-policy comparison started at 06:29 UTC on December 9. The short checks completed training and simulation for all three arms and matched the 30-step absolute and delta controller replay. The formal queue trains 15 policies and uses fixed validation resets to choose checkpoints before the shared-scene and fresh-scene evaluations. [Graph-policy protocol](square_graph_actor_protocol.md)
 
 `CHECKING` marks a stage's final review; `DONE` marks a closed stage.
