@@ -31,9 +31,12 @@ DATA_SCHEMA = 3
 class SceneEncoder(nn.Module):
     """EEF, nut and peg nodes, derived entirely from the flat BC observation."""
 
-    def __init__(self):
+    node_count = 3
+    node_width = 64
+
+    def __init__(self, *, pool=True):
         super().__init__()
-        dim = 64
+        dim = self.node_width
         self.node = nn.Sequential(nn.Linear(17, dim), nn.ReLU(), nn.Linear(dim, dim))
         self.messages = nn.ModuleList(
             [
@@ -56,7 +59,7 @@ class SceneEncoder(nn.Module):
         )
         self.register_buffer("kind", torch.eye(3))
         self.register_buffer("neighbors", 1 - torch.eye(3))
-        self.output = nn.Linear(3 * dim, 26)
+        self.output = nn.Linear(self.node_count * dim, 26) if pool else None
 
     def forward(self, x):
         leading = x.shape[:-1]
@@ -73,7 +76,8 @@ class SceneEncoder(nn.Module):
             messages = message(torch.cat((sent, received, rel), -1))
             incoming = (messages * self.neighbors[None, :, :, None]).sum(1) / 2
             h = h + update(torch.cat((h, incoming), -1))
-        return self.output(h.reshape(*leading, 192))
+        nodes = h.reshape(*leading, self.node_count, self.node_width)
+        return self.output(nodes.flatten(-2)) if self.output is not None else nodes
 
 
 class Policy(nn.Module):

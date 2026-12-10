@@ -21,6 +21,7 @@ from robot_dynamics.rollout_square_policy import make_environment
 OBS_KEYS = (*FIELDS, "object")
 AUDIT_DEMOS = (0, 125, 250, 500, 750, 999)
 ACTION_SOURCE = "osc_controller_goal"
+ARMS = ("rnn", "temporal_gnn", "node_gru_gnn")
 
 
 def restore_demonstration(env, xml, state, *, delta):
@@ -180,7 +181,35 @@ class GraphTemporalCore(nn.Module):
         return (outputs, history) if return_state else outputs
 
 
-def install_graph_core():
+class NodeGRUTemporalCore(nn.Module):
+    """Keep one recurrent state per node with a shared GRU."""
+
+    def __init__(self, decoder, hidden_dim, observation_order):
+        super().__init__()
+        self.scene = SceneEncoder(pool=False)
+        width = self.scene.node_width
+        self.temporal = nn.GRU(width, width, batch_first=True)
+        self.readout = nn.Linear(self.scene.node_count * width, hidden_dim)
+        self.decoder = decoder
+        self.register_buffer("observation_order", torch.tensor(observation_order))
+
+    def get_rnn_init_state(self, batch_size, device):
+        return torch.zeros(1, batch_size * self.scene.node_count, self.temporal.hidden_size, device=device)
+
+    def forward(self, inputs, rnn_init_state=None, return_state=False):
+        from robomimic.utils.tensor_utils import time_distributed
+
+        batch, steps = inputs.shape[:2]
+        nodes = self.scene(inputs.index_select(-1, self.observation_order))
+        count, width = nodes.shape[-2:]
+        sequences = nodes.transpose(1, 2).reshape(batch * count, steps, width)
+        features, state = self.temporal(sequences, rnn_init_state)
+        features = features.reshape(batch, count, steps, width).transpose(1, 2)
+        outputs = time_distributed(self.readout(features.flatten(-2)), self.decoder)
+        return (outputs, state) if return_state else outputs
+
+
+def install_graph_core(arm="temporal_gnn"):
     from robomimic.algo.bc import BC_RNN_GMM
 
     create_networks = BC_RNN_GMM._create_networks
@@ -200,9 +229,13 @@ def install_graph_core():
             columns[key] = range(offset, offset + width)
             offset += width
         order = [column for key in OBS_KEYS for column in columns[key]]
-        policy.nets["rnn"] = GraphTemporalCore(
-            policy.nets["decoder"], algo.algo_config.rnn.hidden_dim, algo.algo_config.rnn.horizon, order
-        ).to(algo.device)
+        decoder = policy.nets["decoder"]
+        hidden = algo.algo_config.rnn.hidden_dim
+        if arm == "node_gru_gnn":
+            core = NodeGRUTemporalCore(decoder, hidden, order)
+        else:
+            core = GraphTemporalCore(decoder, hidden, algo.algo_config.rnn.horizon, order)
+        policy.nets["rnn"] = core.to(algo.device)
 
     BC_RNN_GMM._create_networks = create_graph_networks
 
@@ -213,8 +246,8 @@ def train(args):
     from robomimic.scripts.train import train as official_train
     from robomimic.utils.torch_utils import get_torch_device
 
-    if args.arm == "temporal_gnn":
-        install_graph_core()
+    if args.arm != "rnn":
+        install_graph_core(args.arm)
     template = json.loads(args.template.read_text())
     dataset = {"path": str(args.dataset.resolve()), "lang": None}
     template["train"].update(data=[dataset], output_dir=str(args.output.resolve()), seed=args.seed)
@@ -242,7 +275,7 @@ def main():
     verification.add_argument("--converted", type=Path, required=True)
     training = commands.add_parser("train")
     training.add_argument("--template", type=Path, required=True)
-    training.add_argument("--arm", choices=("rnn", "temporal_gnn"), required=True)
+    training.add_argument("--arm", choices=ARMS, required=True)
     training.add_argument("--seed", type=int, required=True)
     training.add_argument("--smoke", action="store_true")
     training.add_argument("--resume", action="store_true")

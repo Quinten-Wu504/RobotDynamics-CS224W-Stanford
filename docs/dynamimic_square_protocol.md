@@ -14,6 +14,18 @@ bash scripts/run_dynamimic_reproduction.sh /path/to/output 101 102 103 104 105
 
 The previous run with the upstream trainer used the achieved grip-site pose at the end of each control interval as its action label. That run was stopped after the two policies repeatedly scored 0 on the assembly rollouts. In the six-demonstration diagnosis, replaying achieved poses completed 4/6 assemblies with about 2.6 cm mean gripper position error. Replaying the original OSC goals completed 6/6 with less than 0.1 cm mean error. The corrected run initializes both policies from scratch and records its results in a separate directory.
 
+### Node-wise GRU comparison
+
+The node-wise GRU arm uses the same observations and spatial message passing as the temporal convolution arm. A single 64-unit GRU with shared weights updates a separate hidden state for each of the three nodes. At each step the concatenated node states are projected to the input width of the same five-component GMM decoder. RoboMimic uses the same ten-step training sequences and resets the policy state on the same ten-step schedule in simulation.
+
+The run reads the same corrected HDF5 and the same public RoboMimic configuration. Run seeds 101–105, with 200,000 optimizer updates per seed and 50 simulator rollouts per 5,000 updates. The final checkpoint of each seed also runs on the common test scenes 2870000–2870099 used for the baseline and temporal convolution comparison. [Trainer](../robot_dynamics/dynamimic_reproduction.py) · [Held-out evaluator](../robot_dynamics/evaluate_dynamimic_reproduction.py)
+
+```bash
+DYN_SQUARE_ABSOLUTE_DATA=/path/to/replayed_controller_goals_d1.hdf5 \
+  DYN_REPRO_ARMS=node_gru_gnn DYN_REPRO_HELDOUT=1 \
+  bash scripts/run_dynamimic_reproduction.sh /path/to/node_gru_output
+```
+
 ## Earlier 30,000-update pilot
 
 The low-dimensional Square D1 row in DynaMimicGen Table 7 reports 88.67% for BC-RNN using MimicGen trajectories and 94.00% using DynaMimicGen-generated trajectories. This pilot starts with the MimicGen dataset whose 1,000 demonstrations are already available. It uses the public low-dimensional configuration and the paper's description of action conversion as references. The task-specific assets for exact reproduction are available from the authors on request. [DynaMimicGen paper](https://arxiv.org/html/2511.16223v1#A5) · [Pinned public configuration](https://github.com/automation-robotics-machines/DynaMimicGen/blob/3be112b205386307ef48fde05ce7f3b5513c7804/dmg/configs/bc_configs/low_dim/bc_rnn.json)

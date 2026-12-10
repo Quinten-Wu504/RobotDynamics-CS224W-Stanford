@@ -5,6 +5,7 @@ output=$(realpath -m "${1:?usage: run_dynamimic_reproduction.sh OUTPUT [SEED ...
 shift
 seeds=("$@")
 if (( ${#seeds[@]} == 0 )); then seeds=(101 102 103 104 105); fi
+read -r -a arms <<< "${DYN_REPRO_ARMS:-rnn temporal_gnn}"
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 scratch=${SQUARE_TMP:-/root/autodl-tmp}
@@ -40,7 +41,8 @@ if [[ -f $output/source.sha256 ]]; then
 else
     sha256sum "$dataset" "$template" "$upstream/robomimic-revision.txt" \
         "$upstream/robomimic/robomimic/utils/lang_utils.py" robot_dynamics/dynamimic_reproduction.py \
-        robot_dynamics/dynamimic_square.py scripts/run_dynamimic_reproduction.sh >"$output/source.sha256"
+        robot_dynamics/dynamimic_square.py robot_dynamics/evaluate_dynamimic_reproduction.py \
+        scripts/run_dynamimic_reproduction.sh >"$output/source.sha256"
 fi
 
 run_arm() {
@@ -54,10 +56,17 @@ run_arm() {
 
 for seed in "${seeds[@]}"; do
     printf 'Seed %s started at %s\n' "$seed" "$(date -u --iso-8601=seconds)"
-    run_arm rnn "$seed" & rnn_pid=$!
-    run_arm temporal_gnn "$seed" & graph_pid=$!
+    children=()
+    for arm in "${arms[@]}"; do
+        run_arm "$arm" "$seed" &
+        children+=("$!")
+    done
     failed=0
-    wait "$rnn_pid" || failed=1
-    wait "$graph_pid" || failed=1
+    for child in "${children[@]}"; do wait "$child" || failed=1; done
     (( failed == 0 )) || exit 1
+    if [[ ${DYN_REPRO_HELDOUT:-0} == 1 && ${DYN_REPRO_SMOKE:-0} != 1 ]]; then
+        "$py" -m robot_dynamics.evaluate_dynamimic_reproduction --run "$output" \
+            --output "$output/heldout_200000/seed_$seed" --seeds "$seed" --arms "${arms[@]}" \
+            --workers 3 >"$output/logs/heldout_$seed.log" 2>&1
+    fi
 done
