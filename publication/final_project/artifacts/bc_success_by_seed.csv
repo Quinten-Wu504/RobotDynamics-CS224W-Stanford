@@ -1,0 +1,21 @@
+policy,policy_key,seed,success_pct
+BC-RNN,bc_rnn,101,67.0
+BC-RNN,bc_rnn,102,72.0
+BC-RNN,bc_rnn,103,68.0
+BC-RNN,bc_rnn,104,63.0
+BC-RNN,bc_rnn,105,56.00000000000001
+Flat GRU + BC,flat_gru,101,31.0
+Flat GRU + BC,flat_gru,102,25.0
+Flat GRU + BC,flat_gru,103,22.0
+Flat GRU + BC,flat_gru,104,35.0
+Flat GRU + BC,flat_gru,105,37.0
+History MLP + BC,history_mlp,101,20.0
+History MLP + BC,history_mlp,102,18.0
+History MLP + BC,history_mlp,103,21.0
+History MLP + BC,history_mlp,104,11.0
+History MLP + BC,history_mlp,105,12.0
+Temporal GNN + BC,temporal_bc,101,68.0
+Temporal GNN + BC,temporal_bc,102,65.0
+Temporal GNN + BC,temporal_bc,103,63.0
+Temporal GNN + BC,temporal_bc,104,72.0
+Temporal GNN + BC,temporal_bc,105,68.0

@@ -1,0 +1,21 @@
+controller,pool,seed,success_pct
+Pure Temporal GNN + BC,Shared BC scenes,101,68.0
+BC + forecast reranking,Shared BC scenes,101,70.0
+Pure Temporal GNN + BC,Shared BC scenes,102,65.0
+BC + forecast reranking,Shared BC scenes,102,65.0
+Pure Temporal GNN + BC,Shared BC scenes,103,63.0
+BC + forecast reranking,Shared BC scenes,103,65.0
+Pure Temporal GNN + BC,Shared BC scenes,104,72.0
+BC + forecast reranking,Shared BC scenes,104,76.0
+Pure Temporal GNN + BC,Shared BC scenes,105,68.0
+BC + forecast reranking,Shared BC scenes,105,64.0
+Pure Temporal GNN + BC,Independent scenes,101,64.0
+BC + forecast reranking,Independent scenes,101,65.0
+Pure Temporal GNN + BC,Independent scenes,102,55.00000000000001
+BC + forecast reranking,Independent scenes,102,60.0
+Pure Temporal GNN + BC,Independent scenes,103,73.0
+BC + forecast reranking,Independent scenes,103,71.0
+Pure Temporal GNN + BC,Independent scenes,104,73.0
+BC + forecast reranking,Independent scenes,104,75.0
+Pure Temporal GNN + BC,Independent scenes,105,50.0
+BC + forecast reranking,Independent scenes,105,56.00000000000001
